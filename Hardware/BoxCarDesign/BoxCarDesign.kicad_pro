@@ -263,16 +263,7 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [
-      [
-        "power_pin_not_driven|2324100|863600|5f6ec6e3-7593-421c-a856-fbac9e137a0c|00000000-0000-0000-0000-000000000000|/50793efa-8006-4cd9-925a-71bd5e6e727a/d389a462-5137-4b74-b14c-9351a52c8a5f|/50793efa-8006-4cd9-925a-71bd5e6e727a/d389a462-5137-4b74-b14c-9351a52c8a5f|",
-        "Using internal reference voltage"
-      ],
-      [
-        "power_pin_not_driven|2400300|876300|a8d90492-261c-4606-8f4c-b8a6cfed535e|00000000-0000-0000-0000-000000000000|/50793efa-8006-4cd9-925a-71bd5e6e727a/eb083ff3-6408-4708-b442-a5638ef27308|/50793efa-8006-4cd9-925a-71bd5e6e727a/eb083ff3-6408-4708-b442-a5638ef27308|",
-        "Using internal reference voltage"
-      ]
-    ],
+    "erc_exclusions": [],
     "meta": {
       "version": 0
     },
@@ -682,7 +673,7 @@
         "uuid": "50793efa-8006-4cd9-925a-71bd5e6e727a"
       }
     ],
-    "used_designators": "#FLG1-8,#GND1,#PWR1-111,ADC1-2,C1-9,C11-44,C\\-LPF1,C_FB1,C_LPF1-2,C_input1-3,C_out1-2,Cc_TIA_GATE1-2,Cf_INT1-2,Cf_TIA1-2,D1-3,H1,I1,Integrator1-2,J1-5,L1-4,LASER_TTL1-2,L_output1,MES1-2,Pre\\-amp_(TIA)1-2,Q1,R1-11,R\\-LPF1,RF\\-switch1-2,RP2,R_LPF1-2,R_set1,Rext3,Rf_INT1-2,Rf_TIA1-2,Rough\\-Delay\\-1ms1,SIGNAL1,Signal\\-in1,Signal_in1-2,Trigger\\-in1,Trigger_in1,U1-4,V1-3",
+    "used_designators": "#FLG1-8,#GND1,#PWR1-111,ADC1-2,C1-9,C11-44,C\\-LPF1,C_FB1,C_LPF1-2,C_input1-3,C_out1-2,Cc_TIA_GATE1-2,Cf_INT1-2,Cf_TIA1-2,D1-3,H1,I1,Integrator1-2,J1-5,L1-4,LASER_TTL1-2,L_output1,MES1-2,Pre\\-amp_(TIA)1-2,Q1,R1-11,R\\-LPF1,RF\\-switch1-2,RP2,R_INT_IN1,R_LPF1-2,R_LPF4,R_RST3,R_set1,Rext3,Rf_INT1-2,Rf_TIA1-2,Rough\\-Delay\\-1ms1,SIGNAL1,Signal\\-in1,Signal_in1-2,Trigger\\-in1,Trigger_in1,U1-4,V1-3",
     "variants": []
   },
   "sheets": [
