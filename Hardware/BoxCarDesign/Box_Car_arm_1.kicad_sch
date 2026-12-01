@@ -4404,7 +4404,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3f784d74-40d3-423c-bb4e-27af39661e47")
 		(property "Reference" "#PWR010"
 			(at 130.81 88.9 0)
@@ -4417,14 +4416,15 @@
 				)
 			)
 		)
-		(property "Value" "VP5"
-			(at 130.81 80.01 0)
+		(property "Value" "V2P5"
+			(at 128.778 81.026 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5349,14 +5349,15 @@
 				)
 			)
 		)
-		(property "Value" "VN5"
-			(at 87.63 105.41 0)
+		(property "Value" "VN2P5"
+			(at 90.17 109.2199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -5414,7 +5415,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "811d5a5a-beb8-46e6-b3b8-6e78db619a9e")
 		(property "Reference" "#PWR03"
 			(at 82.55 90.17 0)
@@ -5427,14 +5427,15 @@
 				)
 			)
 		)
-		(property "Value" "VP5"
-			(at 82.55 81.28 0)
+		(property "Value" "V2P5"
+			(at 80.518 81.788 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -7534,7 +7535,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f4357ee6-cde1-41ef-8b54-65a816467779")
 		(property "Reference" "#PWR06"
 			(at 87.63 90.17 0)
@@ -7547,14 +7547,15 @@
 				)
 			)
 		)
-		(property "Value" "VP5"
-			(at 87.63 81.28 0)
+		(property "Value" "V2P5"
+			(at 86.36 81.534 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""

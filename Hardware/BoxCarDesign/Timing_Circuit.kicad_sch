@@ -1373,6 +1373,16 @@
 	)
 	(wire
 		(pts
+			(xy 157.48 74.93) (xy 134.62 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20131f9a-c811-4177-bf68-5761a7d8fd14")
+	)
+	(wire
+		(pts
 			(xy 205.74 107.95) (xy 213.36 107.95)
 		)
 		(stroke
@@ -1470,6 +1480,16 @@
 			(type default)
 		)
 		(uuid "4b822e03-55a8-4f01-9908-294ca99f7009")
+	)
+	(wire
+		(pts
+			(xy 261.62 105.41) (xy 238.76 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61117e74-2b14-41e0-820b-e32ac4a28518")
 	)
 	(wire
 		(pts
@@ -1703,7 +1723,7 @@
 	)
 	(hierarchical_label "TRIGGER_ARM_2"
 		(shape output)
-		(at 238.76 105.41 0)
+		(at 261.62 105.41 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1714,7 +1734,7 @@
 	)
 	(hierarchical_label "TRIGGER_ARM_1"
 		(shape output)
-		(at 134.62 74.93 0)
+		(at 157.48 74.93 0)
 		(effects
 			(font
 				(size 1.27 1.27)
