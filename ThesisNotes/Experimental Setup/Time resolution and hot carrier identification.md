@@ -95,39 +95,11 @@ for $t > 0$. Due to indistinguishably of the two pulses $\Delta Q(\tau)$ must be
 $$
 \Delta Q(\tau)\propto A_0\exp\{-\tau/\tau_{\text{hot}}\}.
 $$
-For realistic pulse width where $\sigma_p\approx\tau_{\text{hot}}$, $\Delta Q(\tau)$ is given by the convoutoin of the optical intensity autocorrelation $A_I(\tau)$ with hot-carrier response function $R_{hc}(t)=C_0\exp\{-t/\tau_{\text{hot}}\}$,
+For realistic pulse width where $\sigma_p\approx\tau_{\text{hot}}$, $\Delta Q(\tau)$ is given by the convolution of the optical intensity auto-correlation $A_I(\tau)$ with hot-carrier response function $R_{hc}(t)=C_0\exp\{-t/\tau_{\text{hot}}\}$,
 $$
 \Delta Q(\tau) = \int_{-\infty}^{\infty}dt'\,A_I(t'-t)R_{\text{hc}}(t').
 $$
-Solving the integral,
+The solution of which is:
 $$
-\Delta Q(\tau)\propto-\frac{\alpha_0}{N_{\text{sat}}\hbar\omega}\int_{-\infty}^{\infty}dt\,I_2(t-\tau)\left[\int_{-\infty}^tdt'\,A_0\exp\{-t'^2/2\sigma_p^2\}\exp\{-(t-t')/\tau_{\text{hot}}\}\right],
-$$
-we first solve the inner integral from $-\infty$ to $t$.
-$$
-\int_{-\infty}^tdt'\,A_0\exp\{-t'^2/2\sigma_p^2\}\exp\{-(t-t')/\tau_{\text{hot}}\}=A_0\exp\{-t'/\tau_{\text{hot}}\}\int_{-\infty}^{t}dt'\,\exp\left\{-\frac{t'^2}{2\sigma_p^2}+\frac{t'}{\tau_{\text{hot}}}\right\}.
-$$
-$$
-=A_0\exp\{-t'/\tau_{\text{hot}}\}\int_{-\infty}^tdt'\,\exp\left\{-\frac{1}{2\sigma_p^2}\left(t'^2-\frac{2\sigma_p^2}{\tau_{\text{hot}}}t'\right)\right\},
-$$
-$$
-=A_0\exp\left\{\frac{\sigma_p^2}{2\tau_{\text{hot}}^2}-\frac{t}{\tau_{\text{hot}}}\right\}\int_{-\infty}^tdt'\,\exp\left\{-\frac{1}{2\sigma_p^2}\left(t'-\frac{\sigma_p^2}{\tau_{\text{hot}}}\right)^2\right\},
-$$
-now we switch to the variable $\eta=t'-\sigma_p^2/\tau_{\text{hot}}$, where $d\eta/dt'=1$, which gives,
-$$
-A_0\exp\left\{\frac{\sigma_p^2}{2\tau_{\text{hot}}^2}-\frac{t}{\tau_{\text{hot}}}\right\}\int_{-\infty}^{t+\sigma_p^2/\tau_{\text{hot}}}d\eta\,\exp\left\{-\frac{1}{2\sigma_p^2}\eta^2\right\}.
-$$
-We now switch variables again to $\chi=\eta/\sqrt{2}\sigma_p$, where $d\eta=\sqrt{2}\sigma_pd\chi$.
-$$
-\sqrt{2}\sigma_pA_0\exp\left\{\frac{\sigma_p^2}{2\tau_{\text{hot}}^2}-\frac{t}{\tau_{\text{hot}}}\right\}\int_{-\infty}^{\chi_0}d\chi\exp\left\{-\chi^2\right\},
-$$
-$$
-=\sqrt{2}\sigma_pA_0\exp\left\{\frac{\sigma_p^2}{2\tau_{\text{hot}}^2}-\frac{t}{\tau_{\text{hot}}}\right\}\left[\int_{-\infty}^{\infty}d\chi\exp\left\{-\chi^2\right\}-\int_{\chi_0}^{\infty}\exp\left\{-\chi^2\right\}\right],
-$$
-$$
-=\sqrt{2\pi}\sigma_pA_0\exp\left\{\frac{\sigma_p^2}{2\tau_{\text{hot}}^2}-\frac{t}{\tau_{\text{hot}}}\right\}\left[1-errf\left(t-\frac{\sigma_p^2}{\tau_{\text{hot}}}\right)\right]=f(t),
-$$
-with which the expression for the nonlinear charge becomes
-$$
-\Delta Q(\tau)\propto-\frac{\alpha_0}{N_{\text{sat}}\hbar\omega}\int_{-\infty}^{\infty}dt\,A_0\exp\left\{t^2/2\sigma_p^2\right\}f(t)
+\Delta Q(\tau)\propto\pi\sigma^2\exp\left\{\frac{\sigma^2}{\tau_{hot}^2}-\frac{\tau}{\tau_{\text{hot}}}\right\}\left[1+\text{erf}\left\{\frac{\tau}{2\sigma}-\frac{\sigma}{\tau_{\text{hot}}}\right\}\right]
 $$

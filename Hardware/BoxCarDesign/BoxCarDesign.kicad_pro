@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.8,
-          "height": 1.27,
-          "width": 1.27
+          "drill": 0.0,
+          "height": 0.35,
+          "width": 1.25
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -60,12 +60,12 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.0,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 0,
-          "thermal_relief_gap": 0.5,
+          "thermal_relief_gap": 0.0,
           "thermal_relief_spoke_width": 0.5
         }
       },
@@ -673,7 +673,7 @@
         "uuid": "50793efa-8006-4cd9-925a-71bd5e6e727a"
       }
     ],
-    "used_designators": "#FLG1-8,#GND1,#PWR1-111,ADC1-2,C1-9,C11-44,C\\-LPF1,C_FB1,C_LPF1-2,C_input1-3,C_out1-2,Cc_TIA_GATE1-2,Cf_INT1-2,Cf_TIA1-2,D1-3,H1,I1,Integrator1-2,J1-5,L1-4,LASER_TTL1-2,L_output1,MES1-2,Pre\\-amp_(TIA)1-2,Q1,R1-11,R\\-LPF1,RF\\-switch1-2,RP2,R_INT_IN1,R_LPF1-2,R_LPF4,R_RST3,R_set1,Rext3,Rf_INT1-2,Rf_TIA1-2,Rough\\-Delay\\-1ms1,SIGNAL1,Signal\\-in1,Signal_in1-2,Trigger\\-in1,Trigger_in1,U1-4,V1-3",
+    "used_designators": "#FLG1-8,#GND1,#PWR1-131,ADC1-2,C1-9,C11-44,C\\-LPF1,C_FB1,C_LPF1-2,C_input1-3,C_out1-2,Cc_TIA_GATE1-2,Cext3-6,Cf_INT1-2,Cf_TIA1-2,D1-3,H1,I1,Integrator1-2,J1-5,L1-4,LASER_TTL1-2,L_output1,MES1-2,Pre\\-amp_(TIA)1-2,Q1,R1-11,R\\-LPF1,RF\\-switch1-2,RP2-6,R_INT_IN1,R_LPF1-2,R_LPF4,R_RST3,R_SPLIT2-4,R_set1,Rext3-6,Rf_INT1-2,Rf_TIA1-3,Rough\\-Delay\\-1ms1,SIGNAL1,Signal\\-in1,Signal_in1-2,Trigger\\-in1,Trigger_in1,U1-4,U_DelaySpacing1,U_FineDelayArm3-6,U_RoughDelay1,V1-3",
     "variants": []
   },
   "sheets": [
@@ -683,7 +683,7 @@
     ],
     [
       "d389a462-5137-4b74-b14c-9351a52c8a5f",
-      "Box Car arm 1"
+      "Box Car arm 1 (page 2)"
     ],
     [
       "eb083ff3-6408-4708-b442-a5638ef27308",

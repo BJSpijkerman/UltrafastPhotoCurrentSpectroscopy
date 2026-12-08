@@ -14379,6 +14379,17 @@
 			)
 		)
 	)
+	(gr_rect
+		(start 44 18)
+		(end 166 111)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "9cec31f0-fbd9-477c-aafe-7cfe6ba5467c")
+	)
 	(segment
 		(start 136.91 66.415)
 		(end 136.975 66.35)

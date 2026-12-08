@@ -1,0 +1,1209 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/bin/"
+    searched_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/uname"
+      - "/opt/miniforge/condabin/uname"
+      - "/usr/local/sbin/uname"
+      - "/usr/local/bin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:213 (message)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      The target system is: Generic -  - xtensa
+      The host system is: Linux - 7.2.9-arch1-1 - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeUnixFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gmake"
+      - "make"
+      - "smake"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/gmake"
+      - "/opt/miniforge/condabin/gmake"
+      - "/usr/local/sbin/gmake"
+      - "/usr/local/bin/gmake"
+      - "/usr/bin/gmake"
+      - "/var/lib/flatpak/exports/bin/gmake"
+      - "/usr/bin/site_perl/gmake"
+      - "/usr/bin/vendor_perl/gmake"
+      - "/usr/bin/core_perl/gmake"
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/make"
+      - "/opt/miniforge/condabin/make"
+      - "/usr/local/sbin/make"
+      - "/usr/local/bin/make"
+    found: "/usr/bin/make"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompiler.cmake:115 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:71 (_cmake_find_compiler_path)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-g++"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-g++"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:501 (find_file)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:538 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/usr/share/cmake/Modules/"
+    found: "/usr/share/cmake/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-g++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is GNU, found in:
+        /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/4.4.4/CompilerIdCXX/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-ar"
+      - "ar"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-ranlib"
+      - "ranlib"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-strip"
+      - "strip"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-strip"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-ld"
+      - "ld"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-ld"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-nm"
+      - "nm"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-nm"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-objdump"
+      - "objdump"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-objdump"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-readelf"
+      - "readelf"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-readelf"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-dlltool"
+      - "dlltool"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-dlltool"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-dlltool"
+      - "/usr/local/sbin/xtensa-esp-elf-dlltool"
+      - "/usr/local/bin/xtensa-esp-elf-dlltool"
+      - "/usr/bin/xtensa-esp-elf-dlltool"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-dlltool"
+      - "/usr/bin/site_perl/xtensa-esp-elf-dlltool"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-dlltool"
+      - "/usr/bin/core_perl/xtensa-esp-elf-dlltool"
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/dlltool"
+      - "/opt/miniforge/condabin/dlltool"
+      - "/usr/local/sbin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/usr/bin/dlltool"
+      - "/var/lib/flatpak/exports/bin/dlltool"
+      - "/usr/bin/site_perl/dlltool"
+      - "/usr/bin/vendor_perl/dlltool"
+      - "/usr/bin/core_perl/dlltool"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-addr2line"
+      - "addr2line"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeFindBinUtils.cmake:247 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-tapi"
+      - "tapi"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-tapi"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-tapi"
+      - "/usr/local/sbin/xtensa-esp-elf-tapi"
+      - "/usr/local/bin/xtensa-esp-elf-tapi"
+      - "/usr/bin/xtensa-esp-elf-tapi"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-tapi"
+      - "/usr/bin/site_perl/xtensa-esp-elf-tapi"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-tapi"
+      - "/usr/bin/core_perl/xtensa-esp-elf-tapi"
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/tapi"
+      - "/opt/miniforge/condabin/tapi"
+      - "/usr/local/sbin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/usr/bin/tapi"
+      - "/var/lib/flatpak/exports/bin/tapi"
+      - "/usr/bin/site_perl/tapi"
+      - "/usr/bin/vendor_perl/tapi"
+      - "/usr/bin/core_perl/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-gcc-ar-13.2"
+      - "xtensa-esp-elf-gcc-ar-13"
+      - "xtensa-esp-elf-gcc-ar13"
+      - "xtensa-esp-elf-gcc-ar"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ar-13.2"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ar-13.2"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ar-13.2"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ar-13.2"
+      - "/usr/bin/xtensa-esp-elf-gcc-ar-13.2"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ar-13.2"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ar-13.2"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ar-13.2"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ar-13.2"
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ar-13"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ar-13"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ar-13"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ar-13"
+      - "/usr/bin/xtensa-esp-elf-gcc-ar-13"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ar-13"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ar-13"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ar-13"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ar-13"
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ar13"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ar13"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ar13"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ar13"
+      - "/usr/bin/xtensa-esp-elf-gcc-ar13"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ar13"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ar13"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ar13"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ar13"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-gcc-ranlib-13.2"
+      - "xtensa-esp-elf-gcc-ranlib-13"
+      - "xtensa-esp-elf-gcc-ranlib13"
+      - "xtensa-esp-elf-gcc-ranlib"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ranlib-13.2"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ranlib-13.2"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ranlib-13.2"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ranlib-13.2"
+      - "/usr/bin/xtensa-esp-elf-gcc-ranlib-13.2"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ranlib-13.2"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ranlib-13.2"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ranlib-13.2"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ranlib-13.2"
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ranlib-13"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ranlib-13"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ranlib-13"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ranlib-13"
+      - "/usr/bin/xtensa-esp-elf-gcc-ranlib-13"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ranlib-13"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ranlib-13"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ranlib-13"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ranlib-13"
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ranlib13"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ranlib13"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ranlib13"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ranlib13"
+      - "/usr/bin/xtensa-esp-elf-gcc-ranlib13"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ranlib13"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ranlib13"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ranlib13"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ranlib13"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompiler.cmake:115 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineASMCompiler.cmake:64 (_cmake_find_compiler_path)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_ASM_COMPILER_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-gcc"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerId.cmake:1328 (message)"
+      - "/usr/share/cmake/Modules/CMakeDetermineASMCompiler.cmake:174 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Checking whether the ASM compiler is GNU using "--version" matched "(GNU assembler)|(GCC)|(Free Software Foundation)":
+      xtensa-esp-elf-gcc (crosstool-NG esp-13.2.0_20240530) 13.2.0
+      Copyright (C) 2023 Free Software Foundation, Inc.
+      This is free software; see the source for copying conditions.  There is NO
+      warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineASMCompiler.cmake:271 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_ASM_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-gcc-ar-"
+      - "xtensa-esp-elf-gcc-ar-"
+      - "xtensa-esp-elf-gcc-ar"
+      - "xtensa-esp-elf-gcc-ar"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ar-"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ar-"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ar-"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ar-"
+      - "/usr/bin/xtensa-esp-elf-gcc-ar-"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ar-"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ar-"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ar-"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ar-"
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ar-"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ar-"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ar-"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ar-"
+      - "/usr/bin/xtensa-esp-elf-gcc-ar-"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ar-"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ar-"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ar-"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ar-"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ar"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/usr/share/cmake/Modules/CMakeDetermineASMCompiler.cmake:271 (include)"
+      - "CMakeLists.txt:6 (project)"
+    mode: "program"
+    variable: "CMAKE_ASM_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "xtensa-esp-elf-gcc-ranlib-"
+      - "xtensa-esp-elf-gcc-ranlib-"
+      - "xtensa-esp-elf-gcc-ranlib"
+      - "xtensa-esp-elf-gcc-ranlib"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+    searched_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ranlib-"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/bin/xtensa-esp-elf-gcc-ranlib-"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ranlib-"
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ranlib-"
+      - "/opt/miniforge/condabin/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/local/sbin/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/local/bin/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/bin/xtensa-esp-elf-gcc-ranlib-"
+      - "/var/lib/flatpak/exports/bin/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/bin/site_perl/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/bin/vendor_perl/xtensa-esp-elf-gcc-ranlib-"
+      - "/usr/bin/core_perl/xtensa-esp-elf-gcc-ranlib-"
+    found: "/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-gcc-ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:123 (try_compile)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:6 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/CMakeScratch/TryCompile-eh4Cke"
+      binary: "/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/CMakeScratch/TryCompile-eh4Cke"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: false
+      stdout: |
+        Change Dir: '/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/CMakeScratch/TryCompile-eh4Cke'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_5b5a1/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_5b5a1.dir/build.make CMakeFiles/cmTC_5b5a1.dir/build
+        make[1]: Entering directory '/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/CMakeScratch/TryCompile-eh4Cke'
+        Building CXX object CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj
+        /home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-g++   -v -o CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-g++
+        Target: xtensa-esp-elf
+        Configured with: /builds/idf/crosstool-NG/.build/xtensa-esp-elf/src/gcc/configure --build=x86_64-build_pc-linux-gnu --host=x86_64-build_pc-linux-gnu --target=xtensa-esp-elf --prefix=/builds/idf/crosstool-NG/builds/xtensa-esp-elf --exec_prefix=/builds/idf/crosstool-NG/builds/xtensa-esp-elf --with-local-prefix=/builds/idf/crosstool-NG/builds/xtensa-esp-elf/xtensa-esp-elf --with-sysroot=/builds/idf/crosstool-NG/builds/xtensa-esp-elf/xtensa-esp-elf --with-native-system-header-dir=/include --with-newlib --enable-threads=no --disable-shared --with-pkgversion='crosstool-NG esp-13.2.0_20240530' --disable-__cxa_atexit --enable-cxx-flags=-ffunction-sections --disable-libgomp --disable-libmudflap --disable-libmpx --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libstdcxx-verbose --with-gmp=/builds/idf/crosstool-NG/.build/xtensa-esp-elf/buildtools --with-mpfr=/builds/idf/crosstool-NG/.build/xtensa-esp-elf/buildtools --with-mpc=/builds/idf/crosstool-NG/.build/xtensa-esp-elf/buildtools --with-isl=/builds/idf/crosstool-NG/.build/xtensa-esp-elf/buildtools --enable-lto --enable-target-optspace --without-long-double-128 --disable-nls --enable-multiarch --enable-languages=c,c++ --disable-libstdcxx-verbose --enable-threads=posix --enable-gcov-custom-rtio --enable-libstdcxx-time=yes
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 13.2.0 (crosstool-NG esp-13.2.0_20240530) 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-dumpdir' 'CMakeFiles/cmTC_5b5a1.dir/'
+         /home/brm/.espressif/xtensa-esp-elf/bin/../libexec/gcc/xtensa-esp-elf/13.2.0/cc1plus -quiet -v -iprefix /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/ -isysroot /home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_5b5a1.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -version -o /tmp/ccZeqdmd.s
+        GNU C++17 (crosstool-NG esp-13.2.0_20240530) version 13.2.0 (xtensa-esp-elf)
+        	compiled by GNU C version 4.9.2, GMP version 6.2.1, MPFR version 4.2.1, MPC version 1.2.1, isl version isl-0.26-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0"
+        ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/xtensa-esp-elf"
+        ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/backward"
+        ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/include"
+        ignoring nonexistent directory "/home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf/builds/idf/crosstool-NG/builds/xtensa-esp-elf/xtensa-esp-elf/include"
+        ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/include-fixed"
+        ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include"
+        ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0
+         /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/xtensa-esp-elf
+         /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/backward
+         /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/include
+         /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/include-fixed
+         /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include
+        End of search list.
+        Compiler executable checksum: 3fdfce749ea544c745547228112e6d81
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-dumpdir' 'CMakeFiles/cmTC_5b5a1.dir/'
+         /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/bin/as --traditional-format -o CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj /tmp/ccZeqdmd.s
+        COMPILER_PATH=/home/brm/.espressif/xtensa-esp-elf/bin/../libexec/gcc/xtensa-esp-elf/13.2.0/:/home/brm/.espressif/xtensa-esp-elf/bin/../libexec/gcc/:/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/bin/
+        LIBRARY_PATH=/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/:/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/:/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/lib/:/home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf/lib/:/home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-dumpdir' 'CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX static library libcmTC_5b5a1.a
+        /usr/bin/cmake -P CMakeFiles/cmTC_5b5a1.dir/cmake_clean_target.cmake
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5b5a1.dir/link.txt --verbose=1
+        /home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-ar qc libcmTC_5b5a1.a CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj
+        /home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-ranlib libcmTC_5b5a1.a
+        make[1]: Leaving directory '/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/CMakeScratch/TryCompile-eh4Cke'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:255 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0]
+          add: [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/xtensa-esp-elf]
+          add: [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/backward]
+          add: [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/include]
+          add: [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/include-fixed]
+          add: [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include]
+        end of search list found
+        collapse include dir [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0] ==> [/home/brm/.espressif/xtensa-esp-elf/xtensa-esp-elf/include/c++/13.2.0]
+        collapse include dir [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/xtensa-esp-elf] ==> [/home/brm/.espressif/xtensa-esp-elf/xtensa-esp-elf/include/c++/13.2.0/xtensa-esp-elf]
+        collapse include dir [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/backward] ==> [/home/brm/.espressif/xtensa-esp-elf/xtensa-esp-elf/include/c++/13.2.0/backward]
+        collapse include dir [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/include] ==> [/home/brm/.espressif/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/13.2.0/include]
+        collapse include dir [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/include-fixed] ==> [/home/brm/.espressif/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/13.2.0/include-fixed]
+        collapse include dir [/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include] ==> [/home/brm/.espressif/xtensa-esp-elf/xtensa-esp-elf/include]
+        implicit include dirs: [/home/brm/.espressif/xtensa-esp-elf/xtensa-esp-elf/include/c++/13.2.0;/home/brm/.espressif/xtensa-esp-elf/xtensa-esp-elf/include/c++/13.2.0/xtensa-esp-elf;/home/brm/.espressif/xtensa-esp-elf/xtensa-esp-elf/include/c++/13.2.0/backward;/home/brm/.espressif/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/13.2.0/include;/home/brm/.espressif/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/13.2.0/include-fixed;/home/brm/.espressif/xtensa-esp-elf/xtensa-esp-elf/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:291 (message)"
+      - "/usr/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:6 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|wild))("|,| |$)]
+        ignore line: [Change Dir: '/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/CMakeScratch/TryCompile-eh4Cke']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_5b5a1/fast]
+        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_5b5a1.dir/build.make CMakeFiles/cmTC_5b5a1.dir/build]
+        ignore line: [make[1]: Entering directory '/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/CMakeScratch/TryCompile-eh4Cke']
+        ignore line: [Building CXX object CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj]
+        ignore line: [/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-g++   -v -o CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-g++]
+        ignore line: [Target: xtensa-esp-elf]
+        ignore line: [Configured with: /builds/idf/crosstool-NG/.build/xtensa-esp-elf/src/gcc/configure --build=x86_64-build_pc-linux-gnu --host=x86_64-build_pc-linux-gnu --target=xtensa-esp-elf --prefix=/builds/idf/crosstool-NG/builds/xtensa-esp-elf --exec_prefix=/builds/idf/crosstool-NG/builds/xtensa-esp-elf --with-local-prefix=/builds/idf/crosstool-NG/builds/xtensa-esp-elf/xtensa-esp-elf --with-sysroot=/builds/idf/crosstool-NG/builds/xtensa-esp-elf/xtensa-esp-elf --with-native-system-header-dir=/include --with-newlib --enable-threads=no --disable-shared --with-pkgversion='crosstool-NG esp-13.2.0_20240530' --disable-__cxa_atexit --enable-cxx-flags=-ffunction-sections --disable-libgomp --disable-libmudflap --disable-libmpx --disable-libssp --disable-libquadmath --disable-libquadmath-support --disable-libstdcxx-verbose --with-gmp=/builds/idf/crosstool-NG/.build/xtensa-esp-elf/buildtools --with-mpfr=/builds/idf/crosstool-NG/.build/xtensa-esp-elf/buildtools --with-mpc=/builds/idf/crosstool-NG/.build/xtensa-esp-elf/buildtools --with-isl=/builds/idf/crosstool-NG/.build/xtensa-esp-elf/buildtools --enable-lto --enable-target-optspace --without-long-double-128 --disable-nls --enable-multiarch --enable-languages=c c++ --disable-libstdcxx-verbose --enable-threads=posix --enable-gcov-custom-rtio --enable-libstdcxx-time=yes]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 13.2.0 (crosstool-NG esp-13.2.0_20240530) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-dumpdir' 'CMakeFiles/cmTC_5b5a1.dir/']
+        ignore line: [ /home/brm/.espressif/xtensa-esp-elf/bin/../libexec/gcc/xtensa-esp-elf/13.2.0/cc1plus -quiet -v -iprefix /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/ -isysroot /home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_5b5a1.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -version -o /tmp/ccZeqdmd.s]
+        ignore line: [GNU C++17 (crosstool-NG esp-13.2.0_20240530) version 13.2.0 (xtensa-esp-elf)]
+        ignore line: [	compiled by GNU C version 4.9.2  GMP version 6.2.1  MPFR version 4.2.1  MPC version 1.2.1  isl version isl-0.26-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0"]
+        ignore line: [ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/xtensa-esp-elf"]
+        ignore line: [ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/backward"]
+        ignore line: [ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/include"]
+        ignore line: [ignoring nonexistent directory "/home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf/builds/idf/crosstool-NG/builds/xtensa-esp-elf/xtensa-esp-elf/include"]
+        ignore line: [ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/include-fixed"]
+        ignore line: [ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/../../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include"]
+        ignore line: [ignoring duplicate directory "/home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0]
+        ignore line: [ /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/xtensa-esp-elf]
+        ignore line: [ /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include/c++/13.2.0/backward]
+        ignore line: [ /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/include]
+        ignore line: [ /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/include-fixed]
+        ignore line: [ /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: 3fdfce749ea544c745547228112e6d81]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-dumpdir' 'CMakeFiles/cmTC_5b5a1.dir/']
+        ignore line: [ /home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/bin/as --traditional-format -o CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj /tmp/ccZeqdmd.s]
+        ignore line: [COMPILER_PATH=/home/brm/.espressif/xtensa-esp-elf/bin/../libexec/gcc/xtensa-esp-elf/13.2.0/:/home/brm/.espressif/xtensa-esp-elf/bin/../libexec/gcc/:/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/bin/]
+        ignore line: [LIBRARY_PATH=/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/:/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/:/home/brm/.espressif/xtensa-esp-elf/bin/../lib/gcc/xtensa-esp-elf/13.2.0/../../../../xtensa-esp-elf/lib/:/home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf/lib/:/home/brm/.espressif/xtensa-esp-elf/bin/../xtensa-esp-elf/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-dumpdir' 'CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX static library libcmTC_5b5a1.a]
+        ignore line: [/usr/bin/cmake -P CMakeFiles/cmTC_5b5a1.dir/cmake_clean_target.cmake]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5b5a1.dir/link.txt --verbose=1]
+        ignore line: [/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-ar qc libcmTC_5b5a1.a CMakeFiles/cmTC_5b5a1.dir/CMakeCXXCompilerABI.cpp.obj]
+        ignore line: [/home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-ranlib libcmTC_5b5a1.a]
+        ignore line: [make[1]: Leaving directory '/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/CMakeScratch/TryCompile-eh4Cke']
+        ignore line: []
+        ignore line: []
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "CMakeLists.txt:16 (find_program)"
+    mode: "program"
+    variable: "ESPTOOL_EXECUTABLE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "esptool"
+      - "esptool.py"
+    candidate_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/"
+      - "/opt/miniforge/condabin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/var/lib/flatpak/exports/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/bin/"
+    searched_directories:
+      - "/home/brm/.espressif/xtensa-esp-elf/bin/esptool"
+      - "/opt/miniforge/condabin/esptool"
+      - "/usr/local/sbin/esptool"
+      - "/usr/local/bin/esptool"
+    found: "/usr/bin/esptool"
+    search_context:
+      ENV{PATH}:
+        - "/home/brm/.espressif/xtensa-esp-elf/bin"
+        - "/opt/miniforge/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/var/lib/flatpak/exports/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PROGRAM_PATH:
+        - "/bin"
+...

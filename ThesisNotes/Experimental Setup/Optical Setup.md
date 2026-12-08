@@ -3,4 +3,3 @@ The optical setup consists of a Mach-Zender interfermoter, light pulses enter th
 - __Here should be an exact shematic of the interferometer with aproximate path lengths__
 >	Even though I sometimes call it an interferometer, it is not!!!
 
-

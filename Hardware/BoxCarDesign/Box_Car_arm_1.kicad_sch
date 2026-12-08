@@ -551,26 +551,24 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 6.35 13.97 0)
+			(property "Reference" "ADC2"
+				(at -15.748 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Value" "ADS8681RUM"
-				(at 6.35 11.43 0)
+				(at -15.748 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Footprint" "Package_DFN_QFN:QFN-16-1EP_4x4mm_P0.65mm_EP2.7x2.7mm"
@@ -596,6 +594,17 @@
 				)
 			)
 			(property "Description" "16-Bit, High-Speed, Single-Supply, SAR ADC Data Acquisition System with Programmable, Bipolar Input Ranges, 1MSPS, QFN-16"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Library" "spiceModels/ADS8681.LIB"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -697,7 +706,7 @@
 						)
 					)
 				)
-				(pin power_in line
+				(pin power_out line
 					(at 2.54 12.7 270)
 					(length 2.54)
 					(name "REFCAP"
@@ -2625,12 +2634,6 @@
 		)
 	)
 	(junction
-		(at 54.61 80.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "00c0ba85-5731-4637-be9a-e0440dcfd7a9")
-	)
-	(junction
 		(at 166.37 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2649,6 +2652,12 @@
 		(uuid "1684bae4-7304-4e72-aaad-770bb8d7010e")
 	)
 	(junction
+		(at 67.31 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "23a0fad9-d044-4089-884d-4055d59d3deb")
+	)
+	(junction
 		(at 260.35 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2659,6 +2668,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "325c26cc-20e8-4a74-abfc-e5221de19a4c")
+	)
+	(junction
+		(at 41.91 80.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "35cf6157-7955-4b2e-a3f4-828c659725d3")
 	)
 	(junction
 		(at 64.77 114.3)
@@ -2715,12 +2730,6 @@
 		(uuid "a5797a6b-3964-4bac-93c9-6bd90bb35a55")
 	)
 	(junction
-		(at 67.31 91.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c45683c4-d142-4332-a068-2a753d4e8d8f")
-	)
-	(junction
 		(at 111.76 90.17)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2737,12 +2746,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ec557731-9d09-4880-9c4d-233d3d065ab4")
-	)
-	(junction
-		(at 54.61 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fc15aed4-ed8b-41b4-b939-3ca6f235f3a2")
 	)
 	(wire
 		(pts
@@ -2916,16 +2919,6 @@
 	)
 	(wire
 		(pts
-			(xy 227.33 72.39) (xy 227.33 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "436f8be4-4afa-4ec3-be2a-b82d4113d67c")
-	)
-	(wire
-		(pts
 			(xy 222.25 80.01) (xy 222.25 88.9)
 		)
 		(stroke
@@ -2966,6 +2959,26 @@
 	)
 	(wire
 		(pts
+			(xy 64.77 91.44) (xy 67.31 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "521f371f-4759-4725-8057-296670189c47")
+	)
+	(wire
+		(pts
+			(xy 41.91 80.01) (xy 62.23 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5671bc10-588d-4f4e-9f68-436ff9c30315")
+	)
+	(wire
+		(pts
 			(xy 95.25 116.84) (xy 95.25 111.76)
 		)
 		(stroke
@@ -2973,26 +2986,6 @@
 			(type default)
 		)
 		(uuid "57ad4d24-c007-4893-8a54-6ff7eac67368")
-	)
-	(wire
-		(pts
-			(xy 62.23 80.01) (xy 54.61 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "59a224ca-6a8f-4470-97e4-b3a561ffb536")
-	)
-	(wire
-		(pts
-			(xy 54.61 99.06) (xy 59.69 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5eef0358-3061-446b-bee2-f9a0b821c984")
 	)
 	(wire
 		(pts
@@ -3086,6 +3079,16 @@
 	)
 	(wire
 		(pts
+			(xy 67.31 91.44) (xy 67.31 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75176745-0c53-4d3c-b43c-76cecdfe3879")
+	)
+	(wire
+		(pts
 			(xy 210.82 80.01) (xy 207.01 80.01)
 		)
 		(stroke
@@ -3106,7 +3109,7 @@
 	)
 	(wire
 		(pts
-			(xy 67.31 90.17) (xy 67.31 93.98)
+			(xy 67.31 90.17) (xy 67.31 91.44)
 		)
 		(stroke
 			(width 0)
@@ -3146,6 +3149,16 @@
 	)
 	(wire
 		(pts
+			(xy 41.91 80.01) (xy 41.91 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96e8d431-5776-40b8-888d-2cfc929c88fa")
+	)
+	(wire
+		(pts
 			(xy 64.77 91.44) (xy 64.77 93.98)
 		)
 		(stroke
@@ -3166,7 +3179,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 69.85) (xy 54.61 69.85)
+			(xy 62.23 69.85) (xy 41.91 69.85)
 		)
 		(stroke
 			(width 0)
@@ -3183,6 +3196,16 @@
 			(type default)
 		)
 		(uuid "a3959a0d-8fba-4531-9197-00479eb85005")
+	)
+	(wire
+		(pts
+			(xy 227.33 72.39) (xy 227.33 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab3ced16-2f10-4346-8a61-4ba6bec36693")
 	)
 	(wire
 		(pts
@@ -3206,7 +3229,7 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 69.85) (xy 54.61 99.06)
+			(xy 41.91 69.85) (xy 41.91 80.01)
 		)
 		(stroke
 			(width 0)
@@ -3273,6 +3296,16 @@
 			(type default)
 		)
 		(uuid "bfd4f56f-3a33-418f-b756-eae552c93cc4")
+	)
+	(wire
+		(pts
+			(xy 52.07 99.06) (xy 59.69 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1213bae-9334-4025-9ad8-1d5d6d7a7b78")
 	)
 	(wire
 		(pts
@@ -3346,7 +3379,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 99.06) (xy 54.61 99.06)
+			(xy 41.91 99.06) (xy 44.45 99.06)
 		)
 		(stroke
 			(width 0)
@@ -3520,7 +3553,7 @@
 	)
 	(hierarchical_label "SIGNAL_IN"
 		(shape input)
-		(at 50.8 99.06 180)
+		(at 41.91 99.06 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3827,7 +3860,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 134.62 103.378 90)
 			(hide yes)
 			(show_name no)
@@ -3870,84 +3903,6 @@
 			(project "BoxCarDesign"
 				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a/d389a462-5137-4b74-b14c-9351a52c8a5f"
 					(reference "R_INT_IN1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 74.93 91.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "23a6da23-690e-4600-b99f-59efe1bd849e")
-		(property "Reference" "#PWR07"
-			(at 74.93 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 74.93 96.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 74.93 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 74.93 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 74.93 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "87ea83c9-440b-494f-bbb3-44648cb85066")
-		)
-		(instances
-			(project "BoxCarDesign"
-				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a/d389a462-5137-4b74-b14c-9351a52c8a5f"
-					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -4120,7 +4075,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 237.49 71.4248 0)
 			(hide yes)
 			(show_name no)
@@ -4713,85 +4668,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 71.12 91.44 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4cdef374-ba1f-4f74-b92b-0c51a2dc1b2c")
-		(property "Reference" "C2"
-			(at 73.914 84.836 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0.1u"
-			(at 73.914 87.376 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 74.93 90.4748 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 71.12 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "accacdc4-22a7-4ab5-bce0-cb24a840c95a")
-		)
-		(pin "2"
-			(uuid "9ab13f83-610a-4608-9f14-8af3477214e2")
-		)
-		(instances
-			(project "BoxCarDesign"
-				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a/d389a462-5137-4b74-b14c-9351a52c8a5f"
-					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 237.49 83.82 0)
 		(unit 1)
@@ -4901,7 +4777,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 91.44 100.6348 0)
 			(hide yes)
 			(show_name no)
@@ -5202,7 +5078,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 157.48 145.288 90)
 			(hide yes)
 			(show_name no)
@@ -5284,7 +5160,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 65.7352 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -5677,7 +5553,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 184.15 100.838 90)
 			(hide yes)
 			(show_name no)
@@ -5835,7 +5711,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 218.44 85.3948 0)
 			(hide yes)
 			(show_name no)
@@ -6138,7 +6014,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 148.59 89.8652 0)
 			(hide yes)
 			(show_name no)
@@ -6373,7 +6249,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
 			(at 69.85 68.8848 0)
 			(hide yes)
 			(show_name no)
@@ -6531,7 +6407,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 238.76 59.9948 0)
 			(hide yes)
 			(show_name no)
@@ -6574,6 +6450,86 @@
 			(project "BoxCarDesign"
 				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a/d389a462-5137-4b74-b14c-9351a52c8a5f"
 					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 48.26 99.06 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b7cc2e4b-acfc-41b2-a0a7-976f21453e34")
+		(property "Reference" "R_SPLIT2"
+			(at 48.26 92.71 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "50"
+			(at 48.26 95.25 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 48.26 100.838 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 48.26 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e418253e-3b85-4d3c-a8f2-8153d6230737")
+		)
+		(pin "2"
+			(uuid "bb73089d-8ff8-4d17-8f2f-eea813b3d2a8")
+		)
+		(instances
+			(project "BoxCarDesign"
+				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a/d389a462-5137-4b74-b14c-9351a52c8a5f"
+					(reference "R_SPLIT2")
 					(unit 1)
 				)
 			)
@@ -6757,7 +6713,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "10k"
 			(at 262.89 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6768,7 +6724,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 258.572 91.44 90)
 			(hide yes)
 			(show_name no)
@@ -6848,7 +6804,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 218.44 73.9648 0)
 			(hide yes)
 			(show_name no)
@@ -7006,7 +6962,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
 			(at 66.04 81.788 90)
 			(hide yes)
 			(show_name no)
@@ -7242,7 +7198,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 237.49 82.8548 0)
 			(hide yes)
 			(show_name no)
@@ -7324,7 +7280,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 196.5452 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7404,7 +7360,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 161.29 132.3848 0)
 			(hide yes)
 			(show_name no)
@@ -7564,7 +7520,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 157.1752 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -7643,7 +7599,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 57.15 92.4052 0)
 			(hide yes)
 			(show_name no)
@@ -7956,7 +7912,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 119.38 89.2048 0)
 			(hide yes)
 			(show_name no)

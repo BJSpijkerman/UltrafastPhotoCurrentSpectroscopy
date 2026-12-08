@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -243,4 +243,7 @@ INPUT tikz/CarrierTwoTemperatureModelData.csv
 INPUT ./chapters/photoCurrentSpectroscopy.tex
 INPUT ./chapters/photoCurrentSpectroscopy.tex
 INPUT chapters/photoCurrentSpectroscopy.tex
+INPUT ./chapters/experimentalMethods.tex
+INPUT ./chapters/experimentalMethods.tex
+INPUT chapters/experimentalMethods.tex
 INPUT build/main.aux

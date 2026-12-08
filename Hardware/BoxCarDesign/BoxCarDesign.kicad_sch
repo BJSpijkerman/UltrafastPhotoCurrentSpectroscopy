@@ -191,146 +191,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at 2.032 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "R"
-				(at 0 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "R res resistor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "R_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "R_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "RF_Module:ESP32-C3-DevKitM-1"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1568,16 +1428,6 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 76.2) (xy 116.84 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "218c5a9c-21dd-4630-b8ec-70d6a9b38ed7")
-	)
-	(wire
-		(pts
 			(xy 189.23 83.82) (xy 189.23 86.36)
 		)
 		(stroke
@@ -1678,7 +1528,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 99.06) (xy 124.46 99.06)
+			(xy 116.84 99.06) (xy 134.62 99.06)
 		)
 		(stroke
 			(width 0)
@@ -1818,16 +1668,6 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 99.06) (xy 134.62 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6667a660-9543-442b-8202-29e4924ca8e5")
-	)
-	(wire
-		(pts
 			(xy 219.71 99.06) (xy 194.31 99.06)
 		)
 		(stroke
@@ -1838,7 +1678,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 99.06) (xy 116.84 83.82)
+			(xy 116.84 69.85) (xy 116.84 99.06)
 		)
 		(stroke
 			(width 0)
@@ -2245,31 +2085,28 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "049589b7-2431-4ded-bc6f-be4b31555141")
-		(property "Reference" "J2"
-			(at 83.82 30.7731 0)
+		(property "Reference" "VN5"
+			(at 78.232 29.972 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "Conn_Coaxial"
-			(at 83.82 33.3131 0)
+			(at 78.232 32.512 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
 			(at 87.63 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -2311,7 +2148,7 @@
 		(instances
 			(project "BoxCarDesign"
 				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a"
-					(reference "J2")
+					(reference "VN5")
 					(unit 1)
 				)
 			)
@@ -2351,7 +2188,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
 			(at 110.49 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -2566,88 +2403,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 116.84 80.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3944971b-7992-4b9b-8979-4004c87ea84d")
-		(property "Reference" "R_SPLIT1"
-			(at 119.38 78.7399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "50"
-			(at 119.38 81.2799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.062 80.01 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 116.84 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 116.84 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e04610bd-b11f-4680-895a-dd09284686ed")
-		)
-		(pin "2"
-			(uuid "6af4785e-a154-4f1f-9293-1005c5e3ab14")
-		)
-		(instances
-			(project "BoxCarDesign"
-				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a"
-					(reference "R_SPLIT1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 129.54 29.21 0)
 		(unit 1)
@@ -2720,86 +2475,6 @@
 			(project "BoxCarDesign"
 				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a"
 					(reference "#FLG06")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 128.27 99.06 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "52108d8a-df4e-4d0a-88f7-95e01c004889")
-		(property "Reference" "R_SPLIT2"
-			(at 128.27 92.71 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "50"
-			(at 128.27 95.25 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 128.27 100.838 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 128.27 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 128.27 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8a676dde-62a9-453f-8693-f0482c8762cd")
-		)
-		(pin "2"
-			(uuid "6194e787-d2a7-4a28-a244-41e0ab86ac0d")
-		)
-		(instances
-			(project "BoxCarDesign"
-				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a"
-					(reference "R_SPLIT2")
 					(unit 1)
 				)
 			)
@@ -2894,31 +2569,28 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "5caa2e3f-4823-4660-b47d-598685f7c005")
-		(property "Reference" "J3"
-			(at 120.65 30.7731 0)
+		(property "Reference" "VP5"
+			(at 115.57 29.718 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "Conn_Coaxial"
-			(at 120.65 33.3131 0)
+			(at 115.57 32.258 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
 			(at 124.46 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -2960,7 +2632,7 @@
 		(instances
 			(project "BoxCarDesign"
 				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a"
-					(reference "J3")
+					(reference "VP5")
 					(unit 1)
 				)
 			)
@@ -3289,31 +2961,28 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "723b1d7a-c285-4f53-b077-b488edb029db")
-		(property "Reference" "J4"
-			(at 44.45 53.6331 0)
+		(property "Reference" "V2P5"
+			(at 38.1 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "Conn_Coaxial"
-			(at 44.45 56.1731 0)
+			(at 38.1 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
 			(at 48.26 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -3355,7 +3024,7 @@
 		(instances
 			(project "BoxCarDesign"
 				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a"
-					(reference "J4")
+					(reference "V2P5")
 					(unit 1)
 				)
 			)
@@ -3551,7 +3220,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
 			(at 45.72 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -4080,31 +3749,28 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d36830ba-0e8c-4454-9f12-453572de4b68")
-		(property "Reference" "J5"
-			(at 83.82 52.3631 0)
+		(property "Reference" "VN2P5"
+			(at 78.486 51.308 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "Conn_Coaxial"
-			(at 83.82 54.9031 0)
+			(at 78.486 53.848 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
 			(at 87.63 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -4146,7 +3812,7 @@
 		(instances
 			(project "BoxCarDesign"
 				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a"
-					(reference "J5")
+					(reference "VN2P5")
 					(unit 1)
 				)
 			)
@@ -4319,31 +3985,28 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "fa2ca2a3-583d-4aeb-9507-5ddc0c051400")
-		(property "Reference" "J1"
-			(at 44.45 30.7731 0)
+		(property "Reference" "V3P3"
+			(at 38.354 30.734 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "Conn_Coaxial"
-			(at 44.45 33.3131 0)
+			(at 38.354 33.274 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_132289_EdgeMount"
 			(at 48.26 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -4385,7 +4048,7 @@
 		(instances
 			(project "BoxCarDesign"
 				(path "/50793efa-8006-4cd9-925a-71bd5e6e727a"
-					(reference "J1")
+					(reference "V3P3")
 					(unit 1)
 				)
 			)
@@ -4592,7 +4255,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "d389a462-5137-4b74-b14c-9351a52c8a5f")
-		(property "Sheetname" "Box Car arm 1"
+		(property "Sheetname" "Box Car arm 1 (page 2)"
 			(at 135.89 67.8684 0)
 			(show_name no)
 			(do_not_autoplace no)

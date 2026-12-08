@@ -1,0 +1,4 @@
+/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/esp32_baremetal.elf.dir
+/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/flash.dir
+/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/edit_cache.dir
+/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles/rebuild_cache.dir

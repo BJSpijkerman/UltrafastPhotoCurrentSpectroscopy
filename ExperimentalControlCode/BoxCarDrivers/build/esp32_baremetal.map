@@ -1,0 +1,49 @@
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+iram             0x40080000         0x00020000         xr
+dram             0x3ffb0000         0x00020000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.text           0x40080000       0xf9
+ *(.literal .literal.*)
+ .literal       0x40080000       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x44 (size before relaxing)
+ *(.text .text.*)
+ .text          0x40080030       0xc9 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080030                _Z17disable_watchdogsv
+                0x4008005c                _Z10busy_delaym
+                0x40080088                main_loop
+                0x400800f0                app_main
+
+.rodata
+ *(.rodata .rodata.*)
+
+.data           0x3ffb0000        0x0
+ *(.data .data.*)
+ .data          0x3ffb0000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.bss            0x3ffb0000        0x0
+ *(.bss .bss.*)
+ .bss           0x3ffb0000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+OUTPUT(esp32_baremetal.elf elf32-xtensa-le)
+
+.comment        0x00000000       0x2f
+ .comment       0x00000000       0x2f CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x30 (size before relaxing)
+
+.xtensa.info    0x00000000       0x38
+ .xtensa.info   0x00000000       0x38 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit         0x00000000        0x8
+ .xt.lit        0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop        0x00000000       0x9c
+ .xt.prop       0x00000000       0x9c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
