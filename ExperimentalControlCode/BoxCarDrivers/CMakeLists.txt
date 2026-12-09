@@ -25,11 +25,16 @@ endif()
 add_executable(${PROJECT_NAME}.elf
     src/main.cpp
 )
-target_include_directories(${PROJECT_NAME}.elf PRIVATE include)
 
-# Bare-metal compiler flags for classic ESP32 (Xtensa LX6)
+# Driver header directory (mmio.hpp, gpio.hpp, uart.hpp, interrupts.hpp)
+target_include_directories(${PROJECT_NAME}.elf PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+# Bare-metal compiler flags for classic ESP32 (Xtensa LX6, call0 ABI)
 target_compile_options(${PROJECT_NAME}.elf PRIVATE
     -mdynconfig=${XTENSA_DYNCONFIG_PATH}
+    -mabi=call0
     -mlongcalls
     -O2
     -Wall
@@ -43,24 +48,27 @@ target_compile_options(${PROJECT_NAME}.elf PRIVATE
 # Linker flags pointing to your custom linker script
 target_link_options(${PROJECT_NAME}.elf PRIVATE
     -mdynconfig=${XTENSA_DYNCONFIG_PATH}
+    -mabi=call0
     -nostdlib
     -T${CMAKE_CURRENT_SOURCE_DIR}/linker.ld
     -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.map
 )
 
-# Automatically generate firmware.bin after building firmware.elf
+# Automatically generate bootable DIO image after building firmware.elf
 add_custom_command(TARGET ${PROJECT_NAME}.elf POST_BUILD
     COMMAND ${ESPTOOL_EXECUTABLE} --chip ${ESP_CHIP} elf2image
+            --flash-mode dio
+            --flash-freq 40m
             $<TARGET_FILE:${PROJECT_NAME}.elf>
             -o ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.bin
     COMMAND ${CMAKE_SIZE} $<TARGET_FILE:${PROJECT_NAME}.elf>
-    COMMENT "Generating bootable ESP32 binary image..."
+    COMMENT "Generating bootable ESP32 binary image (DIO)..."
 )
 
 # Add a 'flash' target (run with: cmake --build build --target flash)
 add_custom_target(flash
     COMMAND ${ESPTOOL_EXECUTABLE} --chip ${ESP_CHIP} --port ${ESP_PORT}
-            write_flash 0x1000 ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.bin
+            write-flash 0x1000 ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.bin
     DEPENDS ${PROJECT_NAME}.elf
     COMMENT "Flashing ${PROJECT_NAME}.bin to ${ESP_PORT}..."
 )

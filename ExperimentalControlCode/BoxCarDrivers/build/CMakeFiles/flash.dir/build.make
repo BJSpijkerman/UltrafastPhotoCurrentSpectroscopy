@@ -68,7 +68,7 @@ include CMakeFiles/flash.dir/progress.make
 
 CMakeFiles/flash: esp32_baremetal.elf
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Flashing esp32_baremetal.bin to /dev/ttyUSB0..."
-	/usr/bin/esptool --chip esp32 --port /dev/ttyUSB0 write_flash 0x1000 /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/esp32_baremetal.bin
+	/usr/bin/esptool --chip esp32 --port /dev/ttyUSB0 write-flash 0x1000 /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/build/esp32_baremetal.bin
 
 CMakeFiles/flash.dir/codegen:
 .PHONY : CMakeFiles/flash.dir/codegen

@@ -4,7 +4,7 @@
 # compile CXX with /home/brm/.espressif/xtensa-esp-elf/bin/xtensa-esp-elf-g++
 CXX_DEFINES = 
 
-CXX_INCLUDES = 
+CXX_INCLUDES = -I/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include
 
-CXX_FLAGS = -std=gnu++17 -mdynconfig=/home/brm/.espressif/xtensa-esp-elf/lib/xtensa_esp32.so -mlongcalls -O2 -Wall -Wextra -ffreestanding -fno-exceptions -fno-rtti -fno-threadsafe-statics
+CXX_FLAGS = -std=gnu++17 -mdynconfig=/home/brm/.espressif/xtensa-esp-elf/lib/xtensa_esp32.so -mabi=call0 -mlongcalls -O2 -Wall -Wextra -ffreestanding -fno-exceptions -fno-rtti -fno-threadsafe-statics
 
