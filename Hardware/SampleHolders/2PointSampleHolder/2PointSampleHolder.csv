@@ -1,0 +1,4 @@
+"Reference","Qty","Value","DNP","Exclude from BOM","Exclude from Board","Exclude from Simulation","Exclude from Position Files","Footprint","Datasheet"
+"J1","1","Conn_Coaxial","","","","","${EXCLUDE_FROM_POS_FILES}","Connector_Coaxial:SMA_Amphenol_132289_EdgeMount",""
+"J2,J3","2","Conn_01x01_Pin","","","","","${EXCLUDE_FROM_POS_FILES}","Pads:Untitled",""
+"J4","1","Conn_Coaxial","","","","","${EXCLUDE_FROM_POS_FILES}","Connector_Coaxial:BNC_TEConnectivity_1478035_Horizontal",""
