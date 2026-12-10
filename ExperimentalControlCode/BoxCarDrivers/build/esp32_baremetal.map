@@ -2,6 +2,8 @@
 Discarded input sections
 
  .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x18 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x18 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x18 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
@@ -31,88 +33,96 @@ LOAD CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  *fill*         0x400803c3        0xd 
                 0x400803d0                        _vectors_end = .
 
-.text           0x400803d0     0x2674
+.text           0x400803d0     0x2bb0
                 0x400803d0                        _text_start = .
  *(.literal .literal.*)
- .literal       0x400803d0      0x23c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                0x298 (size before relaxing)
+ .literal       0x400803d0      0x254 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x2fc (size before relaxing)
+ .literal._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
+                0x40080624        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0xc (size before relaxing)
+ .literal._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
+                0x40080624        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0xc (size before relaxing)
  .literal._ZN5esp323hal6detail17gpio_dispatch_isrEv
-                0x4008060c        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080624        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
                                  0x14 (size before relaxing)
  .literal.xtensa_level1_dispatch
-                0x40080614        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
                                   0x4 (size before relaxing)
  .literal.memcpy
-                0x40080614        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .literal.memset
-                0x40080614        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .literal.memmove
-                0x40080614        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .literal.memcmp
-                0x40080614        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  *(.text .text.*)
- .text          0x40080614     0x22a6 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                               0x22aa (size before relaxing)
-                0x40081578                main_loop
-                0x400828b4                app_main
- *fill*         0x400828ba        0x2 
+ .text          0x40080630     0x2770 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                               0x2774 (size before relaxing)
+                0x40081c14                main_loop
+                0x40082d88                app_main
+ .text._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
+                0x40082da0       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082da0                _ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
+ .text._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
+                0x40082dcc       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082dcc                _ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
  .text._ZN5esp323hal6detail17gpio_dispatch_isrEv
-                0x400828bc       0xa7 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x400828bc                _ZN5esp323hal6detail17gpio_dispatch_isrEv
- *fill*         0x40082963        0x1 
+                0x40082df8       0xa7 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082df8                _ZN5esp323hal6detail17gpio_dispatch_isrEv
+ *fill*         0x40082e9f        0x1 
  .text.xtensa_level1_dispatch
-                0x40082964       0x5c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082964                xtensa_level1_dispatch
- *fill*         0x400829c0        0x0 
- *fill*         0x400829c0        0x0 
- .text.memcpy   0x400829c0       0x14 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x400829c0                memcpy
- .text.memset   0x400829d4       0x17 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x400829d4                memset
- *fill*         0x400829eb        0x1 
- .text.memmove  0x400829ec       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x400829ec                memmove
- .text.memcmp   0x40082a1c       0x26 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082a1c                memcmp
- *fill*         0x40082a42        0x0 
-                0x40082a44                        . = ALIGN (0x4)
- *fill*         0x40082a42        0x2 
-                0x40082a44                        _text_end = .
+                0x40082ea0       0x5c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082ea0                xtensa_level1_dispatch
+ *fill*         0x40082efc        0x0 
+ .text.memcpy   0x40082efc       0x14 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082efc                memcpy
+ .text.memset   0x40082f10       0x17 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082f10                memset
+ *fill*         0x40082f27        0x1 
+ .text.memmove  0x40082f28       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082f28                memmove
+ .text.memcmp   0x40082f58       0x26 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082f58                memcmp
+ *fill*         0x40082f7e        0x0 
+                0x40082f80                        . = ALIGN (0x4)
+ *fill*         0x40082f7e        0x2 
+                0x40082f80                        _text_end = .
 
-.rodata         0x3ffc0000      0x5c4
+.rodata         0x3ffc0000      0x4d8
                 0x3ffc0000                        _rodata_start = .
  *(.rodata .rodata.*)
  .rodata.str1.4
-                0x3ffc0000      0x5ae CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                0x5be (size before relaxing)
- *fill*         0x3ffc05ae        0x2 
- .rodata._ZZN5esp323hal4UartILh0EE9write_hexEmE10hex_digits
-                0x3ffc05b0       0x11 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x3ffc05b0                _ZZN5esp323hal4UartILh0EE9write_hexEmE10hex_digits
-                0x3ffc05c4                        . = ALIGN (0x4)
- *fill*         0x3ffc05c1        0x3 
-                0x3ffc05c4                        _rodata_end = .
+                0x3ffc0000      0x4d6 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc04d8                        . = ALIGN (0x4)
+ *fill*         0x3ffc04d6        0x2 
+                0x3ffc04d8                        _rodata_end = .
 
-.data           0x3ffc05c4        0x0
-                0x3ffc05c4                        _data_start = .
+.data           0x3ffc04d8        0x0
+                0x3ffc04d8                        _data_start = .
  *(.data .data.*)
- .data          0x3ffc05c4        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x3ffc05c4                        . = ALIGN (0x4)
-                0x3ffc05c4                        _data_end = .
+ .data          0x3ffc04d8        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc04d8                        . = ALIGN (0x4)
+                0x3ffc04d8                        _data_end = .
 
-.bss            0x3ffc05c4      0x12c
-                0x3ffc05c4                        _bss_start = .
+.bss            0x3ffc04d8      0x140
+                0x3ffc04d8                        _bss_start = .
  *(.bss .bss.*)
- .bss           0x3ffc05c4        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .bss           0x3ffc04d8       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .bss._ZN5esp323hal6detail15timer_isr_tableE
+                0x3ffc04e8       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc04e8                _ZN5esp323hal6detail15timer_isr_tableE
  .bss._ZN5esp323hal6detail13pin_isr_tableE
-                0x3ffc05d0       0xa0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x3ffc05d0                _ZN5esp323hal6detail13pin_isr_tableE
+                0x3ffc04f8       0xa0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc04f8                _ZN5esp323hal6detail13pin_isr_tableE
  .bss._ZN5esp323hal6detail13cpu_isr_tableE
-                0x3ffc0670       0x80 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x3ffc0670                _ZN5esp323hal6detail13cpu_isr_tableE
+                0x3ffc0598       0x80 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc0598                _ZN5esp323hal6detail13cpu_isr_tableE
  *(COMMON)
-                0x3ffc06f0                        . = ALIGN (0x4)
-                0x3ffc06f0                        _bss_end = .
+                0x3ffc0618                        . = ALIGN (0x4)
+                0x3ffc0618                        _bss_end = .
 OUTPUT(esp32_baremetal.elf elf32-xtensa-le)
 
 .comment        0x00000000       0x2f
@@ -125,6 +135,18 @@ OUTPUT(esp32_baremetal.elf elf32-xtensa-le)
 .xt.lit         0x00000000        0x8
  .xt.lit        0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
 
+.xt.lit._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
+                0x00000000        0x0
+ .xt.lit._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
+                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0x8 (size before relaxing)
+
+.xt.lit._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
+                0x00000000        0x0
+ .xt.lit._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
+                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0x8 (size before relaxing)
+
 .xt.lit._ZN5esp323hal6detail17gpio_dispatch_isrEv
                 0x00000000        0x8
  .xt.lit._ZN5esp323hal6detail17gpio_dispatch_isrEv
@@ -136,9 +158,21 @@ OUTPUT(esp32_baremetal.elf elf32-xtensa-le)
                 0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
                                   0x8 (size before relaxing)
 
-.xt.prop        0x00000000     0x24fc
- .xt.prop       0x00000000     0x24fc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                               0x252c (size before relaxing)
+.xt.prop        0x00000000     0x24a8
+ .xt.prop       0x00000000     0x24a8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                               0x24e4 (size before relaxing)
+
+.xt.prop._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
+                0x00000000       0x48
+ .xt.prop._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
+                0x00000000       0x48 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x54 (size before relaxing)
+
+.xt.prop._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
+                0x00000000       0x48
+ .xt.prop._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
+                0x00000000       0x48 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x54 (size before relaxing)
 
 .xt.prop._ZN5esp323hal6detail17gpio_dispatch_isrEv
                 0x00000000       0x78
@@ -175,9 +209,9 @@ OUTPUT(esp32_baremetal.elf elf32-xtensa-le)
                 0x00000000       0x48 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
                                  0x54 (size before relaxing)
 
-.xt.prop._ZZN5esp323hal4UartILh0EE9write_hexEmE10hex_digits
+.xt.prop._ZN5esp323hal6detail15timer_isr_tableE
                 0x00000000        0xc
- .xt.prop._ZZN5esp323hal4UartILh0EE9write_hexEmE10hex_digits
+ .xt.prop._ZN5esp323hal6detail15timer_isr_tableE
                 0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
 
 .xt.prop._ZN5esp323hal6detail13pin_isr_tableE

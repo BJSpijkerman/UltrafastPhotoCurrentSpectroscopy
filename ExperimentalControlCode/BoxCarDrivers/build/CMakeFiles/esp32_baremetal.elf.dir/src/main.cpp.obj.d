@@ -13,4 +13,5 @@ CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj: \
  /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/mmio.hpp \
  /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/interrupts.hpp \
  /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/interrupts.hpp \
+ /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/timer.hpp \
  /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/uart.hpp

@@ -27,8 +27,8 @@ constexpr uintptr_t DPORT_PRO_INTR_MAP_BASE = 0x3FF00104;
 
 // Free Level-1 external CPU interrupt lines on Xtensa LX6
 constexpr uint8_t CPU_INTR_GPIO   = 9;
-constexpr uint8_t CPU_INTR_TIMER0 = 10;
-constexpr uint8_t CPU_INTR_TIMER1 = 12;
+constexpr uint8_t CPU_INTR_TIMER0 = 13;
+constexpr uint8_t CPU_INTR_TIMER1 = 17;
 
 using IsrCallback = void(*)();
 inline IsrCallback cpu_isr_table[32] = {};

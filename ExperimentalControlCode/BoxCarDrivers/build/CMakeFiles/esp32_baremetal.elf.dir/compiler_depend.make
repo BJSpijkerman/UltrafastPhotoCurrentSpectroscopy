@@ -14,10 +14,13 @@ CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj: /home/brm/UltrafastPhotoCur
   /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/gpio.hpp \
   /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/interrupts.hpp \
   /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/mmio.hpp \
+  /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/timer.hpp \
   /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/uart.hpp
 
 
 /home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/uart.hpp:
+
+/home/brm/UltrafastPhotoCurrentSpectroscopy/ExperimentalControlCode/BoxCarDrivers/include/timer.hpp:
 
 /home/brm/.espressif/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/13.2.0/include/stddef.h:
 
