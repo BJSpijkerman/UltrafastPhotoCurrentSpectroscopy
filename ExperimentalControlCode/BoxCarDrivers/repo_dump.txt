@@ -1,0 +1,2793 @@
+==> ./include/gpio.hpp <==
+
+
+#ifndef GPIO_HPP
+#define GPIO_HPP
+
+#include <cstdint>
+#include "mmio.hpp"
+#include "interrupts.hpp"
+
+namespace esp32::hal {
+
+enum class PinMode : uint8_t
+{
+	Input,
+	InputPullUp,
+	InputPullDown,
+	Output,
+	OpenDrain
+};
+
+enum class PinInterrupt : uint8_t
+{
+	Disabled    = 0,
+	RisingEdge  = 1,
+	FallingEdge = 2,
+	AnyEdge     = 3,
+	LowLevel    = 4,
+	HighLevel   = 5
+};
+
+namespace detail
+{
+
+// Classic ESP32 GPIO Matric * IO_MUX Base Addresses
+constexpr uintptr_t GPIO_BASE   = 0x3FF44000;
+constexpr uintptr_t IO_MUX_BASE = 0x3FF49000;
+
+// Lower bank (GPIO 0..31)
+constexpr uintptr_t GPIO_OUT_REG         = GPIO_BASE + 0x0004;
+constexpr uintptr_t GPIO_OUT_W1TS_REG    = GPIO_BASE + 0x0008;
+constexpr uintptr_t GPIO_OUT_W1TC_REG    = GPIO_BASE + 0x000C;
+constexpr uintptr_t GPIO_ENABLE_W1TS_REG = GPIO_BASE + 0x0024;
+constexpr uintptr_t GPIO_ENABLE_W1TC_REG = GPIO_BASE + 0x0028;
+constexpr uintptr_t GPIO_IN_REG          = GPIO_BASE + 0x003C;
+
+// Upper bank (GPIO 32..39)
+constexpr uintptr_t GPIO_OUT1_REG         = GPIO_BASE + 0x0010;
+constexpr uintptr_t GPIO_OUT1_W1TS_REG    = GPIO_BASE + 0x0014;
+constexpr uintptr_t GPIO_OUT1_W1TC_REG    = GPIO_BASE + 0x0018;
+constexpr uintptr_t GPIO_ENABLE1_W1TS_REG = GPIO_BASE + 0x0030;
+constexpr uintptr_t GPIO_ENABLE1_W1TC_REG = GPIO_BASE + 0x0034;
+constexpr uintptr_t GPIO_IN1_REG          = GPIO_BASE + 0x0040;
+
+// Per-pin configuration register base (GPIO_PIN0_REG + 4 * n)
+constexpr uintptr_t GPIO_PIN0_REG              = GPIO_BASE + 0x0088;
+constexpr uintptr_t GPIO_FUNC0_OUT_SEL_CFG_REG = GPIO_BASE + 0x0530;
+constexpr uint32_t  PIN_PAD_DRIVER_BIT         = (1U << 2);	// 1 = Open-drain, 0 = Push-pull
+constexpr uint32_t  SIG_GPIO_OUT_IDX           = 0x100;	// Route simple GPIO_OUT to pad
+
+// GPIO Interrupt Status & Clear Registers
+constexpr uintptr_t GPIO_STATUS_REG       = GPIO_BASE + 0x0044;	// Lower bank 0..31 status
+constexpr uintptr_t GPIO_STATUS_W1TC_REG  = GPIO_BASE + 0x004C;	// Lower bank clear
+constexpr uintptr_t GPIO_STATUS1_REG      = GPIO_BASE + 0x0050;	// Upper bank 32..39 status 
+constexpr uintptr_t GPIO_STATUS1_W1TC_REG = GPIO_BASE + 0x0058;	// Upper bank clear
+
+// GPIO_OINn_REG Interrupt Bitfields
+constexpr uint32_t PIN_INT_TYPE_MASK      = (0x7U << 7);	// Bit[9:7]
+constexpr uint32_t PIN_INT_ENA_PRO_BIT    = (1U << 13);		// Bit 13 = PRO_CPU intr enable
+
+using PinIsrCallback = void(*)();
+inline PinIsrCallback pin_isr_table[40] = {};
+
+inline void gpio_dispatch_isr()
+{
+	uint32_t status0 = mmio_read(GPIO_STATUS_REG);
+	if (status0 != 0)
+	{
+		mmio_write(GPIO_STATUS_W1TC_REG, status0);
+		while (status0 != 0)
+		{
+			uint8_t pin = static_cast<uint8_t>(__builtin_ctz(status0));
+			if (pin_isr_table[pin])
+			{
+				pin_isr_table[pin]();
+			}
+			status0 &= ~(1U << pin);
+		}
+	}
+
+	uint32_t status1 = mmio_read(GPIO_STATUS1_REG) & 0xFFU;
+	if (status1 != 0)
+	{
+		mmio_write(GPIO_STATUS1_W1TC_REG, status1);
+		while (status1 != 0)
+		{
+			uint8_t bit = static_cast<uint8_t>(__builtin_ctz(status1));
+			uint8_t pin = static_cast<uint8_t>(32U * bit);
+			if (pin_isr_table[pin])
+			{
+				pin_isr_table[pin]();
+			}
+			status1 &= ~(1U << bit);
+		}
+	}
+}
+
+// IO_MUX bitfields
+constexpr uint32_t IO_MUX_FUN_WPD = (1U << 7);	// Pull-down enable
+constexpr uint32_t IO_MUX_FUN_WPU = (1U << 8);	// Pull-up enable
+constexpr uint32_t IO_MUX_FUN_IE  = (1U << 9);	// Input enable (required to read pin state)
+constexpr uint32_t IO_MUX_MCU_SEL_GPIO = (2U << 12);	// Function 2 = GPIO
+constexpr uint32_t IO_MUX_DRV_20MA     = (2U << 10);	// Default drive strength
+
+// Exact IO_MUX register offsets for GPIO 0..39 from ESP32 Technical Reference Manual
+constexpr uint8_t IO_MUX_OFFSETS[40] = {
+	0x44,	// GPIO 0
+	0x88,	// GPIO 1 (U0TXD)
+	0x40,	// GPIO 2
+	0x84,	// GPIO 3 (U0RXD)
+	0x48,	// GPIO 4
+	0x6C,	// GPIO 5
+	0x60,	// GPIO 6 (SPI Flash CLK - do not use)
+	0x64,	// GPIO 7 (SPI Flash D0  - do not use)
+	0x68,	// GPIO 8 (SPI Flash D1  - do not use)
+	0x54,	// GPIO 9 (SPI Flash D2  - do not use)
+	0x58,	// GPIO 10 (SPI Flash D3 - do not use)
+	0x5C,	// GPIO 11 (SPI Flash CMD - do not use)
+	0x34,	// GPIO 12
+	0x38,	// GPIO 13
+	0x30,	// GPIO 14
+	0x3C,	// GPIO 15
+	0x4C,	// GPIO 16
+	0x50,	// GPIO 17
+	0x70,	// GPIO 18
+	0x74,	// GPIO 19
+	0x78,	// GPIO 20 (Not bonded on most packages)
+	0x7C,	// GPIO 21
+	0x80,	// GPIO 22
+	0x8C,	// GPIO 23
+	0x90,	// GPIO 24 (Not bonded)
+	0x24,	// GPIO 25
+	0x28,	// GPIO 26
+	0x2C,	// GPIO 27
+	0x00,	// GPIO 28 (Invalid)
+	0x00,	// GPIO 29 (Invalid)
+	0x00,	// GPIO 30 (Invalid)
+	0x00,	// GPIO 31 (Invalid)
+	0x1C,	// GPIO 32
+	0x20,	// GPIO 33
+	0x14,	// GPIO 34 (Input only)
+	0x18,	// GPIO 35 (Input only)
+	0x04,	// GPIO 36 (Input only / SENSOR_VP)
+	0x08,	// GPIO 37 (Input only / CAPP)
+	0x0C,	// GPIO 38 (Input only / CAPN)
+	0x10	// GPIO 39 (Input only / SENSOR_VN)
+};
+
+// RTC_IO Base and Pull-Up / Pull-Down Control for RTC-capable GPIOs
+constexpr uintptr_t RTC_IO_BASE = 0x3FF48400;
+
+struct RtcPadInfo
+{
+	uint8_t offset;		// Offset from RTC_IO_BASE (0 = not an RTC pad)
+	uint8_t rue_bit;	// Pull-up enable bit
+	uint8_t rde_bit;	// Pull-down enable bit
+	uint8_t mux_bit;	// RTC MUX_SEL bit tp clear fpr digital IO_MUX (0 = none)
+};
+
+constexpr RtcPadInfo get_rtc_pad_info(uint8_t pin)
+{
+	switch (pin)
+	{
+		case 36: return {0x00, 27, 28, 0}; // SENSOR_VP (input-only, no pull)
+		case 37: return {0x04, 27, 28, 0}; // SENSOR_CAPP
+		case 38: return {0x08, 27, 28, 0}; // SENSOR_CAPN
+		case 39: return {0x0C, 27, 28, 0}; // SENSOR_VN
+		case 34: return {0x10, 27, 28, 0}; // VDET_1
+		case 35: return {0x14, 27, 28, 0}; // VDET_2
+		case 25: return {0x84, 27, 28, 17}; // PAD_DAC1
+		case 26: return {0x88, 27, 28, 17}; // PAD_DAC2
+		case 32: return {0x8C, 22, 23, 17}; // XTAL_32K_P
+		case 33: return {0x8C, 27, 28, 18}; // XTAL_32K_N
+		case 4:  return {0x94, 27, 28, 19}; // TOUCH_PAD0
+		case 0:  return {0x98, 27, 28, 19}; // TOUCH_PAD1
+		case 2:  return {0x9C, 27, 28, 19}; // TOUCH_PAD2
+		case 15: return {0xA0, 27, 28, 19}; // TOUCH_PAD3
+		case 13: return {0xA4, 27, 28, 19}; // TOUCH_PAD4
+		case 12: return {0xA8, 27, 28, 19}; // TOUCH_PAD5
+		case 14: return {0xAC, 27, 28, 19}; // TOUCH_PAD6
+		case 27: return {0xB0, 27, 28, 19}; // TOUCH_PAD7
+		default: return {0x00,  0,  0,  0}; // Pure digital IO_MUX pin
+	}
+}
+
+} // namespace detail
+
+template <uint8_t Pin>
+class Gpio
+{
+	static_assert(Pin < 40, "ESP32 GPIO pin must be between 0 and 39.");
+	static_assert(Pin < 6 || Pin > 11, "GPIO 6..11 are connected to internal SPI Flash.");
+	static_assert(Pin < 28 || Pin > 31, "GPIO 28..31 do not eist on classic ESP32.");
+	static_assert(Pin != 20 && Pin != 24, "GPIO 20 and 24 are not bonded on ESP32.");
+
+	static constexpr bool is_upper_bank = (Pin >= 32);
+	static constexpr bool is_input_only = (Pin >= 34);
+	static constexpr uint32_t bit_mask = is_upper_bank ? (1U << (Pin - 32)) : (1U << Pin);
+	static constexpr uintptr_t io_mux_addr = detail::IO_MUX_BASE + detail::IO_MUX_OFFSETS[Pin];
+	static constexpr uintptr_t pin_cfg_addr = detail::GPIO_PIN0_REG + (4U * Pin);
+
+public:
+	template <PinMode Mode>
+	static void init()
+	{
+		static_assert(!is_input_only || Mode == PinMode::Input,
+				"GPIO 34..39 are input-only and lack internal pull-up/pull-down resistors.");
+
+		// Handle RTC pins
+		constexpr detail::RtcPadInfo rtc = detail::get_rtc_pad_info(Pin);
+		if constexpr (rtc.offset != 0)
+		{
+			constexpr uintptr_t rtc_reg  = detail::RTC_IO_BASE + rtc.offset;
+			constexpr uint32_t  rue_mask = (1U << rtc.rue_bit);
+			constexpr uint32_t  rde_mask = (1U << rtc.rde_bit);
+			constexpr uint32_t  mux_mask = (rtc.mux_bit != 0) ? (1U << rtc.mux_bit) : 0U;
+
+			if constexpr (Mode == PinMode::InputPullUp || Mode == PinMode::OpenDrain)
+			{
+				detail::mmio_modify(rtc_reg, rde_mask | mux_mask, rue_mask);
+			}
+			else if constexpr (Mode == PinMode::InputPullDown)
+			{
+				detail::mmio_modify(rtc_reg, rue_mask | mux_mask, rde_mask);
+			}
+			else
+			{
+				detail::mmio_clear_bits(rtc_reg, rue_mask | rde_mask | mux_mask);
+			}
+		}
+
+		if constexpr (is_input_only)
+		{
+			// GPIO 34..39 have no internal pull-up/pull-down resistors in silicon
+			detail::mmio_write(io_mux_addr, detail::IO_MUX_MCU_SEL_GPIO | detail::IO_MUX_FUN_IE);
+			return;
+		}
+
+		uint32_t mux_val = detail::IO_MUX_MCU_SEL_GPIO | detail::IO_MUX_DRV_20MA;
+		uint32_t pin_cfg = detail::mmio_read(pin_cfg_addr);
+
+		if constexpr (Mode == PinMode::Input)
+		{
+			disable_output();
+			mux_val |= detail::IO_MUX_FUN_IE;
+		}
+		else if constexpr (Mode == PinMode::InputPullUp)
+		{
+			disable_output();
+			mux_val |= detail::IO_MUX_FUN_IE | detail::IO_MUX_FUN_WPU;
+		}
+		else if constexpr (Mode == PinMode::InputPullDown)
+		{
+			disable_output();
+			mux_val |= detail::IO_MUX_FUN_IE | detail::IO_MUX_FUN_WPD;
+		}
+		else if constexpr (Mode == PinMode::Output)
+		{
+			pin_cfg &= ~detail::PIN_PAD_DRIVER_BIT; // Push-pull
+			detail::mmio_write(pin_cfg_addr, pin_cfg);
+			detail::mmio_write(detail::GPIO_FUNC0_OUT_SEL_CFG_REG + (4U * Pin), detail::SIG_GPIO_OUT_IDX);
+			mux_val |= detail::IO_MUX_FUN_IE; // Enable input buffer so read() reflects actual pin state
+			enable_output();
+		}
+		else if constexpr (Mode == PinMode::OpenDrain)
+		{
+				pin_cfg |= detail::PIN_PAD_DRIVER_BIT; // Open-drain
+				detail::mmio_write(pin_cfg_addr, pin_cfg);
+				detail::mmio_write(detail::GPIO_FUNC0_OUT_SEL_CFG_REG + (4U * Pin), detail::SIG_GPIO_OUT_IDX);
+				mux_val |= detail::IO_MUX_FUN_IE | detail::IO_MUX_FUN_WPU;
+				enable_output();
+		}
+
+		detail::mmio_write(io_mux_addr, mux_val);
+	}
+
+	static void set_high()
+	{
+		static_assert(!is_input_only, "Cannot drive GPIO 34..39 high: input-only pin.");
+		if constexpr (is_upper_bank)
+		{
+			detail::mmio_write(detail::GPIO_OUT1_W1TS_REG, bit_mask);
+		}
+		else
+		{
+			detail::mmio_write(detail::GPIO_OUT_W1TS_REG, bit_mask);
+		}
+	}
+
+	static void set_low()
+	{
+		static_assert(!is_input_only, "Cannot drive GPIO 34..39 low: input-only pin.");
+		if constexpr (is_upper_bank)
+		{
+			detail::mmio_write(detail::GPIO_OUT1_W1TC_REG, bit_mask);
+		}
+		else
+		{
+			detail::mmio_write(detail::GPIO_OUT_W1TC_REG, bit_mask);
+		}
+	}
+
+	static void write(bool level)
+	{
+		if (level)
+		{
+			set_high();
+		}
+		else
+		{
+			set_low();
+		}
+	}
+
+	static void toggle()
+	{
+		static_assert(!is_input_only, "Cannot toggle GPIO 34..39: input-only pin.");
+		if constexpr (is_upper_bank)
+		{
+			uint32_t current = detail::mmio_read(detail::GPIO_OUT1_REG);
+			if (current & bit_mask)
+			{
+				set_low();
+			}
+			else
+			{
+				set_high();
+			}
+		}
+		else
+		{
+			uint32_t current = detail::mmio_read(detail::GPIO_OUT_REG);
+			if (current & bit_mask)
+			{
+				set_low();
+			}
+			else
+			{
+				set_high();
+			}
+		}
+	}
+
+	static bool read()
+	{
+		if constexpr (is_upper_bank)
+		{
+			return (detail::mmio_read(detail::GPIO_IN1_REG) & bit_mask) != 0;
+		}
+		else
+		{
+			return (detail::mmio_read(detail::GPIO_IN_REG) & bit_mask) != 0;
+		}
+	}
+
+	template <PinInterrupt Trigger>
+	static void attach_interrupt(detail::PinIsrCallback handler)
+	{
+		static_assert(Trigger != PinInterrupt::Disabled, "Use detach_interrupt() to disable.");
+
+		detail::pin_isr_table[Pin] = handler;
+		clear_interrupt();
+
+		// Route GPIO_INTR_SOURCE to PRO_CPU Level-1 interrupt 9
+		InterruptController::attach_cpu_interrupt(
+				InterruptSource::GpioPro,
+				detail::CPU_INTR_GPIO,
+				&detail::gpio_dispatch_isr
+				);
+
+		constexpr uint32_t type_bits = (static_cast<uint32_t>(Trigger) << 7);
+		detail::mmio_modify(
+				pin_cfg_addr,
+				detail::PIN_INT_TYPE_MASK | detail::PIN_INT_ENA_PRO_BIT,
+				type_bits | detail::PIN_INT_ENA_PRO_BIT
+				);
+	}
+
+	static void detach_interrupt()
+	{
+		detail::mmio_clear_bits(pin_cfg_addr, detail::PIN_INT_TYPE_MASK | detail::PIN_INT_ENA_PRO_BIT);
+		clear_interrupt();
+		detail::pin_isr_table[Pin] = nullptr;
+	}
+
+	static void clear_interrupt()
+	{
+		if constexpr(is_upper_bank)
+		{
+			detail::mmio_write(detail::GPIO_STATUS1_W1TC_REG, bit_mask);
+		}
+		else
+		{
+			detail::mmio_write(detail::GPIO_STATUS_W1TC_REG, bit_mask);
+		}
+	}
+
+private:
+	static void enable_output()
+	{
+		if constexpr (is_upper_bank)
+		{
+			detail::mmio_write(detail::GPIO_ENABLE1_W1TS_REG, bit_mask);
+		}
+		else
+		{
+			detail::mmio_write(detail::GPIO_ENABLE_W1TS_REG, bit_mask);
+		}
+	}
+
+	static void disable_output()
+	{
+		if constexpr (is_upper_bank)
+		{
+			detail::mmio_write(detail::GPIO_ENABLE1_W1TC_REG, bit_mask);
+		}
+		else
+		{
+			detail::mmio_write(detail::GPIO_ENABLE_W1TC_REG, bit_mask);
+		}
+	}
+};
+
+} // namespace esp32::hal
+
+#endif
+
+==> ./include/uart.hpp <==
+
+
+#ifndef UART_HPP
+#define UART_HPP
+
+#include <cstdint>
+#include <cstddef>
+#include "mmio.hpp"
+
+namespace esp32::hal {
+
+enum class UartParity : uint8_t
+{
+	None,
+	Even,
+	Odd
+};
+
+enum class UartStopBits : uint8_t
+{
+	One,
+	OnePointFive,
+	Two
+};
+
+namespace detail {
+
+// Classic ESP32 UART Peripheral Base Addresses (UART0, UART1, UART2)
+constexpr uintptr_t UART_BASES[3] = {
+	0x3FF40000,	// UART0
+	0x3FF50000,	// UART1
+	0x3FF6E000,	// UART2
+};
+
+// Per-UART Register Offsets
+constexpr uintptr_t UART_FIFO_OFFSET     = 0x0000;
+constexpr uintptr_t UART_INT_CLR_OFFSET  = 0x0010;
+constexpr uintptr_t UART_CLKDIV_OFFSET   = 0x0014;
+constexpr uintptr_t UART_AUTOBAUD_OFFSET = 0x0018;
+constexpr uintptr_t UART_STATUS_OFFSET   = 0x001C;
+constexpr uintptr_t UART_CONF0_OFFSET    = 0x0020;
+
+// UART_CONF0 bitfields
+constexpr uint32_t UART_PARITY_ODD         = (1U << 0);
+constexpr uint32_t UART_PARITY_EN          = (1U << 1);
+constexpr uint32_t UART_BIT_NUM_8          = (3U << 2);
+constexpr uint32_t UART_STOP_BIT_1         = (1U << 4);
+constexpr uint32_t UART_STOP_BIT_1_5       = (2U << 4);
+constexpr uint32_t UART_STOP_BIT_2         = (3U << 4);
+constexpr uint32_t UART_RXFIFO_RST         = (1U << 17);
+constexpr uint32_t UART_TXFIFO_RST         = (1U << 18);
+constexpr uint32_t UART_TICK_REF_ALWAYS_ON = (1U << 27);	// 1 = 80 MHz APB_CLK
+
+// Default IO_MUX registers for UART0 native pins (GPIO 1 = U0TXD, GPIO 3 = U0RXD)
+constexpr uintptr_t UART0_TX_MUX_REG       = 0x3FF49088;	// IO_MUX_U0TXD_REG
+constexpr uintptr_t UART0_RX_MUX_REG       = 0x3FF49084;	// IO_MUX_U0RXD_REG
+constexpr uint32_t  UART_MUX_FUNC0         = (0U << 12);	// Native UART0 function
+constexpr uint32_t  UART_MUX_FUN_WPU      = (1U << 8);
+constexpr uint32_t  UART_MUX_FUN_IE        = (1U << 9);
+constexpr uint32_t  UART_MUX_DRV_20MA      = (2U << 10);
+
+// System APB clock frequency (40 MHz)
+constexpr uint32_t APB_CLK_HZ = 40'000'000U;
+
+}; // namespace detail
+
+template <uint8_t Port>
+class Uart
+{
+	static_assert(Port < 3, "ESP32 UART port must be 0, 1, or 2.");
+
+	static constexpr uintptr_t base_addr    = detail::UART_BASES[Port];
+	static constexpr uintptr_t fifo_reg     = base_addr + detail::UART_FIFO_OFFSET;
+	static constexpr uintptr_t int_clr_reg  = base_addr + detail::UART_INT_CLR_OFFSET;
+	static constexpr uintptr_t clkdiv_reg   = base_addr + detail::UART_CLKDIV_OFFSET;
+	static constexpr uintptr_t autobaud_reg = base_addr + detail::UART_AUTOBAUD_OFFSET;
+	static constexpr uintptr_t status_reg   = base_addr + detail::UART_STATUS_OFFSET;
+	static constexpr uintptr_t conf0_reg    = base_addr + detail::UART_CONF0_OFFSET;
+
+public:
+	template <uint32_t BaudRate = 115200,
+		 UartParity Parity = UartParity::None,
+		 UartStopBits StopBits = UartStopBits::One>
+	static void init()
+	{
+		static_assert(BaudRate > 0 && BaudRate <= 5'000'000, "Invalid ESP32 UART baud rate.");
+
+		if constexpr (Port == 0)
+		{
+			// Route GPIO 1 (TX) and GPIO 3 (RX) to native UART0 pads (Function 0)
+			detail::mmio_write(detail::UART0_TX_MUX_REG,
+					detail::UART_MUX_FUNC0 | detail::UART_MUX_DRV_20MA);
+			detail::mmio_write(detail::UART0_RX_MUX_REG,
+					detail::UART_MUX_FUNC0 | detail::UART_MUX_FUN_IE | detail::UART_MUX_FUN_WPU);
+		}
+
+		// Disable autoboud detection
+		detail::mmio_write(autobaud_reg, 0);
+
+		// Compute integer [19:0] and fractional [23:20] clock dividers from 80 MHz APB_CLK
+		constexpr uint32_t div_int  = detail::APB_CLK_HZ / BaudRate;
+		constexpr uint32_t div_frag = (((detail::APB_CLK_HZ % BaudRate) * 16U) + (BaudRate / 2U)) / BaudRate;
+		constexpr uint32_t div_val  = ((div_frag & 0x0FU) << 20) | (div_int & 0xFFFFFU);
+		detail::mmio_write(clkdiv_reg, div_val);
+
+		// Build UART_CONF0 register at compile time
+		constexpr uint32_t parity_bits = []() constexpr -> uint32_t
+		{
+			if constexpr (Parity == UartParity::Even)
+			{
+				return detail::UART_PARITY_EN;
+			}
+			else if constexpr (Parity == UartParity::Odd)
+			{
+				return detail::UART_PARITY_EN | detail::UART_PARITY_ODD;
+			}
+			else
+			{
+				return 0U;
+			}
+		}();
+
+		constexpr uint32_t stop_bits = []() constexpr -> uint32_t
+		{
+			if constexpr (StopBits == UartStopBits::OnePointFive)
+			{
+				return detail::UART_STOP_BIT_1_5;
+			}
+			else if constexpr (StopBits == UartStopBits::Two)
+			{
+				return detail::UART_STOP_BIT_2;
+			}
+			else
+			{
+				return detail::UART_STOP_BIT_1;
+			}
+		}();
+
+		constexpr uint32_t conf0 = detail::UART_TICK_REF_ALWAYS_ON |
+					detail::UART_BIT_NUM_8 |
+					parity_bits |
+					stop_bits;
+
+		// Apply frame format and flush RX/TX FIOs
+		detail::mmio_write(conf0_reg, conf0 | detail::UART_RXFIFO_RST | detail::UART_TXFIFO_RST);
+		detail::mmio_write(conf0_reg, conf0);
+
+		// Clear any pending interupt flags
+		detail::mmio_write(int_clr_reg, 0xFFFFFFFFU);
+	}
+
+	static uint8_t tx_fifo_count()
+	{
+		return static_cast<uint8_t>((detail::mmio_read(status_reg) >> 16) & 0xFFU);
+	}
+
+	static uint8_t rx_fifo_count()
+	{
+		return static_cast<uint8_t>(detail::mmio_read(status_reg) & 0xFFU);
+	}
+
+	static bool available()
+	{
+		return rx_fifo_count() > 0;
+	}
+
+	static void putc(char c)
+	{
+		while (tx_fifo_count() >= 126)
+		{
+			asm volatile("nop");
+		}
+		detail::mmio_write(fifo_reg, static_cast<uint8_t>(c));
+	}
+
+	static char getc()
+	{
+		while (!available())
+		{
+			asm volatile("nop");
+		}
+		return static_cast<char>(detail::mmio_read(fifo_reg) & 0xFFU);
+	}
+
+	static void write(const char* str)
+	{
+		if (!str)
+		{
+			return;
+		}
+		while (*str)
+		{
+			if (*str == '\n')
+			{
+				putc('\r');
+			}
+			putc(*str++);
+		}
+	}
+
+	static void write_line(const char* str)
+	{
+		write(str);
+		write("\n");
+	}
+
+	static void write_u32(uint32_t value)
+	{
+		if (value == 0)
+		{
+			putc('0');
+			return;
+		}
+
+		char buf[11];
+		int idx = 0;
+		while (value > 0)
+		{
+			buf[idx++] = static_cast<char>('0' + (value % 10U));
+			value /= 10U;
+		}
+
+		while (idx > 0)
+		{
+			putc(buf[--idx]);
+		}
+	}
+
+	static void write_i32(int32_t value)
+	{
+		if (value < 0)
+		{
+			putc('-');
+			uint32_t mag = static_cast<uint32_t>(-(value + 1)) + 1U;
+			write_u32(mag);
+		}
+		else
+		{
+			write_u32(static_cast<uint32_t>(value));
+		}
+	}
+
+	static void write_hex(uint32_t value)
+	{
+		static constexpr char hex_digits[] = "0123456789ABCDEF";
+		write("0x");
+		for (int shift = 28; shift >= 0; shift -= 4)
+		{
+			putc(hex_digits[(value >> shift) & 0x0FU]);
+		}
+	}
+
+	static size_t read_line(char* buffer, size_t max_len, bool echo = true)
+	{
+		if (!buffer || max_len == 0)
+		{
+			return 0;
+		}
+
+		size_t pos = 0;
+		while (pos < (max_len - 1))
+		{
+			char c = getc();
+
+			if (c == '\r' || c =='\n')
+			{
+				if (echo)
+				{
+					write("\r\n");
+				}
+				break;
+			}
+
+			if (c == '\b' || c == 0x7F)
+			{
+				if (pos > 0)
+				{
+					--pos;
+					if (echo)
+					{
+						write("\b \b");
+					}
+				}
+				continue;
+			}
+
+			buffer[pos++] = c;
+			if (echo)
+			{
+				putc(c);
+			}
+		}
+
+		buffer[pos] = '\0';
+		return pos;
+	}
+
+	static void flush_tx()
+	{
+		while (tx_fifo_count() > 0)
+		{
+			asm volatile("nop");
+		}
+	}
+};
+
+using Uart0 = Uart<0>;
+using Uart1 = Uart<1>;
+using Uart2 = Uart<2>;
+
+} // namespace esp32::hal
+
+#endif
+
+==> ./include/scpi.hpp <==
+
+
+#ifndef SCPI_HPP
+#define SCPI_HPP
+
+#include <cstddef>
+#include <cstdint>
+#include "uart.hpp"
+
+namespace esp32::hal {
+
+class ScpiParser
+{
+public:
+	// Handler signature: receives argument string (nullptr if none) and returns true on success
+	using CommandHandler = bool (*)(const char* arg);
+
+	struct CommandEntry
+	{
+		const char*    pattern;	// Canonical uppercase pattern, e.g. "*IDN?", ":GATE:WID", ":GATE:WID?"
+		CommandHandler handler;
+	};
+
+private:
+	static constexpr size_t MAX_LINE_LEN   = 128;
+	static constexpr size_t ERR_QUEUE_SIZE = 8;
+
+	struct ErrorItem
+	{
+		int16_t     code;
+		const char* message;
+	};
+
+	const CommandEntry* commands_;
+	size_t              command_count_;
+
+	ErrorItem err_queue_[ERR_QUEUE_SIZE] = {};
+	size_t    err_head_  = 0;
+	size_t    err_tail_  = 0;
+	size_t    err_count_ = 0;
+
+	bool      first_response_on_line_ = true;
+
+	static char to_upper(char c)
+	{
+		return (c >= 'a' && c <= 'z') ? static_cast<char>(c - ('a' - 'A')) : c;
+	}
+
+	static bool is_space(char c)
+	{
+		return c == ' ' || c == '\t' || c == '\r' || c == '\n';
+	}
+
+	// Compare incoming SCPI header (e.g. "GATE:WIDTH?" or ":gate:wid?") against canonical short pattern (e.g. ":GATE:WID?")
+	// Matches each colon-separated node if the token matches the canonical node prefix (up to full word)
+	static bool match_header(const char* token, const char* pattern)
+	{
+		// Allow optional leading ':' on hierarchical commands
+		if (*token == ':')
+		{
+			++token;
+		}
+		if (*pattern == ':')
+		{
+			++pattern;
+		}
+
+		// Handle IEEE 488.2 '*' commands strictly
+		if (*pattern == '*' || *token == '*')
+		{
+			while (*token && *pattern)
+			{
+				if (to_upper(*token++) != to_upper(*pattern++))
+				{
+					return false;
+				}
+			}
+			return (*token == '\0' && *pattern == '\0');
+		}
+
+		// Check trailing '?' query marker symmetry
+		size_t tok_len = 0;
+		while (token[tok_len] != '\0')
+		{
+			++tok_len;
+		}
+		size_t pat_len = 0;
+		while (pattern[pat_len] != '\0')
+		{
+			++pat_len;
+		}
+
+		bool tok_query = (tok_len > 0 && token[tok_len - 1] == '?');
+		bool pat_query = (pat_len > 0 && pattern[pat_len - 1] == '?');
+		if (tok_query != pat_query)
+		{
+			return false;
+		}
+		if (tok_query)
+		{
+			--tok_len;
+		}
+		if (pat_query)
+		{
+			--pat_len;
+		}
+
+		// Compare node-by-node separated by ':'
+		size_t ti = 0;
+		size_t pi = 0;
+		while (ti < tok_len && pi < pat_len)
+		{
+			// Extract node bounds
+			size_t t_end = ti;
+			while (t_end < tok_len && token[t_end] != ':')
+			{
+				++t_end;
+			}
+			size_t p_end = pi;
+			while (p_end < pat_len && pattern[p_end] != ':')
+			{
+				++p_end;
+			}
+
+			size_t t_node_len = t_end - ti;
+			size_t p_node_len = p_end - pi;
+
+			// Incoming node must be at least as long as the canonical short mnemonic
+			if (t_node_len < p_node_len)
+			{
+				return false;
+			}
+
+			// Canonical short mnemonic characters must match prefix of incoming node
+			for (size_t k = 0; k < p_node_len; ++k)
+			{
+				if (to_upper(token[ti + k]) != to_upper(pattern[pi + k]))
+				{
+					return false;
+				}
+			}
+
+			// Remaining characters in long-form incoming node must be alphabetic
+			for (size_t k = p_node_len; k < t_node_len; ++k)
+			{
+				char c = to_upper(token[ti + k]);
+				if (c < 'A' || c > 'Z')
+				{
+					return false;
+				}
+			}
+
+			ti = t_end;
+			pi = p_end;
+
+			if (ti < tok_len && token[ti] == ':')
+			{
+				++ti;
+			}
+			if (pi < pat_len && pattern[pi] == ':')
+			{
+				++pi;
+			}
+
+			// Both must reach end together
+			if ((ti == tok_len) != (pi == pat_len))
+			{
+				return false;
+			}
+		}
+
+		return (ti == tok_len && pi == pat_len);
+	}
+
+	void execute_single(char* segment)
+	{
+		// Trim leading whitespace
+		while (is_space(*segment))
+		{
+			++segment;
+		}
+		if (*segment == '\0')
+		{
+			return;
+		}
+
+		// Split into header and optional argument at first whitespace
+		char* p = segment;
+		while (*p != '\0' && !is_space(*p))
+		{
+			++p;
+		}
+
+		const char* arg = nullptr;
+		if (*p != '\0')
+		{
+			*p = '\0';
+			++p;
+			while (is_space(*p))
+			{
+				++p;
+			}
+			// Trim trailing whitespace on argument
+			char* end = p;
+			while (*end != '\0')
+			{
+				++end;
+			}
+			while (end > p && is_space(*(end - 1)))
+			{
+				--end;
+				*end = '\0';
+			}
+			if (*p != '\0')
+			{
+				arg = p;
+			}
+		}
+
+		// Built-in SCPI error query: :SYST:ERR?
+		if (match_header(segment, ":SYST:ERR?"))
+		{
+			if (arg != nullptr)
+			{
+				push_error(-108, "Parameter not allowed");
+				return;
+			}
+			ErrorItem err = pop_error();
+			begin_response();
+			Uart0::write_i32(err.code);
+			Uart0::write(",\"");
+			Uart0::write(err.message);
+			Uart0::write("\"");
+			return;
+		}
+
+		// Built-in IEEE 488.2 Clear Status: *CLS
+		if (match_header(segment, "*CLS"))
+		{
+			clear_errors();
+			return;
+		}
+
+		// Look up user command table
+		for (size_t i = 0; i < command_count_; ++i)
+		{
+			if (match_header(segment, commands_[i].pattern))
+			{
+				if (!commands_[i].handler(arg))
+				{
+					push_error(-200, "Execution error");
+				}
+				return;
+			}
+		}
+
+		push_error(-113, "Undefined header");
+	}
+
+public:
+	constexpr ScpiParser(const CommandEntry* commands, size_t count)
+		: commands_(commands), command_count_(count)
+	{
+	}
+
+	// Process one complete SCPI line (supports ';' command chaining)
+	void process_line(char* line)
+	{
+		first_response_on_line_ = true;
+
+		char* cursor = line;
+		while (*cursor != '\0')
+		{
+			char* semi = cursor;
+			while (*semi != '\0' && *semi != ';')
+			{
+				++semi;
+			}
+
+			char saved = *semi;
+			*semi = '\0';
+			execute_single(cursor);
+
+			if (saved == '\0')
+			{
+				break;
+			}
+			cursor = semi + 1;
+		}
+
+		// Terminate line if any query generated output
+		if (!first_response_on_line_)
+		{
+			Uart0::write_line("");
+		}
+	}
+
+	// Call before writing a query response so chained queries format cleanly with ';'
+	void begin_response()
+	{
+		if (!first_response_on_line_)
+		{
+			Uart0::write(";");
+		}
+		first_response_on_line_ = false;
+	}
+
+	void push_error(int16_t code, const char* message)
+	{
+		if (err_count_ >= ERR_QUEUE_SIZE)
+		{
+			err_queue_[(err_tail_ + ERR_QUEUE_SIZE - 1) % ERR_QUEUE_SIZE] = {-350, "Queue overflow"};
+			return;
+		}
+		err_queue_[err_tail_] = {code, message};
+		err_tail_ = (err_tail_ + 1) % ERR_QUEUE_SIZE;
+		++err_count_;
+	}
+
+	ErrorItem pop_error()
+	{
+		if (err_count_ == 0)
+		{
+			return {0, "No error"};
+		}
+		ErrorItem item = err_queue_[err_head_];
+		err_head_ = (err_head_ + 1) % ERR_QUEUE_SIZE;
+		--err_count_;
+		return item;
+	}
+
+	void clear_errors()
+	{
+		err_head_  = 0;
+		err_tail_  = 0;
+		err_count_ = 0;
+	}
+
+	// Parse unsigned integer parameter (e.g. "100")
+	static bool parse_u32(const char* str, uint32_t& out)
+	{
+		if (!str || *str == '\0')
+		{
+			return false;
+		}
+		uint32_t val = 0;
+		while (*str)
+		{
+			if (*str < '0' || *str > '9')
+			{
+				return false;
+			}
+			val = (val * 10U) + static_cast<uint32_t>(*str - '0');
+			++str;
+		}
+		out = val;
+		return true;
+	}
+
+	// Parse fixed-point decimal into scaled integer (e.g. "12.5" with scale=1000 -> 12500 ns)
+	static bool parse_scaled_u32(const char* str, uint32_t scale, uint32_t& out)
+	{
+		if (!str || *str == '\0')
+		{
+			return false;
+		}
+		uint32_t int_part  = 0;
+		uint32_t frac_part = 0;
+		uint32_t frac_div  = 1;
+		bool seen_digit    = false;
+
+		while (*str && *str != '.')
+		{
+			if (*str < '0' || *str > '9')
+			{
+				return false;
+			}
+			int_part = (int_part * 10U) + static_cast<uint32_t>(*str - '0');
+			seen_digit = true;
+			++str;
+		}
+
+		if (*str == '.')
+		{
+			++str;
+			while (*str)
+			{
+				if (*str < '0' || *str > '9')
+				{
+					return false;
+				}
+				if (frac_div < scale)
+				{
+					frac_part = (frac_part * 10U) + static_cast<uint32_t>(*str - '0');
+					frac_div *= 10U;
+				}
+				seen_digit = true;
+				++str;
+			}
+		}
+
+		if (!seen_digit)
+		{
+			return false;
+		}
+
+		out = (int_part * scale) + ((frac_part * scale) / frac_div);
+		return true;
+	}
+};
+
+} // namespace esp32::hal
+
+#endif
+
+==> ./include/timer.hpp <==
+
+
+#ifndef TIMER_HPP
+#define TIMER_HPP
+
+#include <cstdint>
+#include "mmio.hpp"
+#include "interrupts.hpp"
+
+namespace esp32::hal {
+
+enum class TimerMode : uint8_t
+{
+	OneShot,
+	Periodic
+};
+
+namespace detail {
+
+// Timer Group Base Addresses
+constexpr uintptr_t TIMG_BASES[2] = {
+	0x3FF5F000,	// TIMG0
+	0x3FF60000	// TIMG1
+};
+
+// Per-Timer Register Block Offsets (Timer 0 = 0x0000, Timer 1 = 0x0024
+constexpr uintptr_t TIMG_TIMER_STRIDE = 0x0024;
+
+// Register offsets relative to timer block base
+constexpr uintptr_t TxCONFIG_OFFSET  = 0x0000;
+constexpr uintptr_t TxLO_OFFSET      = 0x0004;
+constexpr uintptr_t TxHI_OFFSET      = 0x0008;
+constexpr uintptr_t TxUPDATE_OFFSET  = 0x000C;
+constexpr uintptr_t TxALARMLO_OFFSET = 0x0010;
+constexpr uintptr_t TxALARMHI_OFFSET = 0x0014;
+constexpr uintptr_t TxLOADLO_OFFSET  = 0x0018;
+constexpr uintptr_t TxLOADHI_OFFSET  = 0x001C;
+constexpr uintptr_t TxLOAD_OFFSET    = 0x0020;
+
+// Group-level interrupt registers (relative to TIMGn base)
+constexpr uintptr_t TIMG_INT_ENA_OFFSET = 0x0098;
+constexpr uintptr_t TIMG_INT_RAW_OFFSET = 0x009C;
+constexpr uintptr_t TIMG_INT_ST_OFFSET  = 0x00A0;
+constexpr uintptr_t TIMG_INT_CLR_OFFSET = 0x00A4;
+
+// TxCONFIG bitfields
+constexpr uint32_t Tx_ALARM_EN       = (1U << 10);	// Enable alarm match (cleared by HW on match)
+constexpr uint32_t Tx_LEVEL_INT_EN  = (1U << 11);	// Level-triggered interrupt output
+constexpr uint32_t Tx_EDGE_INT_EN   = (1U << 12);	// Edge-triggered interrupt output
+constexpr uint32_t Tx_DIVIDER_SHIFT = 13;		// Bits [28:13]: 16-bit prescaler (2..65536, 0=65536)
+constexpr uint32_t Tx_DIVIDER_MASK  = (0xFFFFU << 13);
+constexpr uint32_t Tx_AUTORELOAD    = (1U << 29);	// Reload TxLOAD on alarm match
+constexpr uint32_t Tx_INCREASE      = (1U << 30);	// 1 = count up, 0 = count down
+constexpr uint32_t Tx_EN            = (1U << 31);	// Enable counter
+
+// 40 MHz APB_CLK crystal frequency (default without 2nd-stage PPL boost)
+constexpr uint32_t TIMER_APB_CLK_HZ = 40'000'000U;
+
+using TimerIsrCallback = void(*)();
+inline TimerIsrCallback timer_isr_table[2][2] = {};
+
+template <uint8_t Group, uint8_t Index>
+inline void timer_dispatch_isr()
+{
+	constexpr uintptr_t group_base = TIMG_BASES[Group];
+	constexpr uintptr_t cfg_reg    = group_base + (Index * TIMG_TIMER_STRIDE) + TxCONFIG_OFFSET;
+	constexpr uintptr_t clr_reg    = group_base + TIMG_INT_CLR_OFFSET;
+	constexpr uintptr_t int_bit    = (1U << Index);
+
+	// Clear peripheral interrupt status bit
+	mmio_write(clr_reg, int_bit);
+
+	// If Periodic mode (AUTORELOAD is set), re-arm ALARM_EN (hardware clear it on fire)
+	uint32_t cfg = mmio_read(cfg_reg);
+	if (cfg & Tx_AUTORELOAD)
+	{
+		mmio_write(cfg_reg, cfg | Tx_ALARM_EN);
+	}
+
+	// Invoke user callback
+	if (timer_isr_table[Group][Index])
+	{
+		timer_isr_table[Group][Index]();
+	}
+}
+
+} // namespace detail
+
+template <uint8_t Group, uint8_t Index>
+class Timer
+{
+	static_assert(Group < 2, "ESP32 Timer Group must be 0 or 1.");
+	static_assert(Index < 2, "ESP32 Timer Index within a group must be 0 or 1.");
+
+	static constexpr uintptr_t group_base  = detail::TIMG_BASES[Group];
+	static constexpr uintptr_t timer_base  = group_base + (Index * detail::TIMG_TIMER_STRIDE);
+
+	static constexpr uintptr_t config_reg  = timer_base + detail::TxCONFIG_OFFSET;
+	static constexpr uintptr_t lo_reg      = timer_base + detail::TxLO_OFFSET;
+	static constexpr uintptr_t hi_reg      = timer_base + detail::TxHI_OFFSET;
+	static constexpr uintptr_t update_reg  = timer_base + detail::TxUPDATE_OFFSET;
+	static constexpr uintptr_t alarmlo_reg = timer_base + detail::TxALARMLO_OFFSET;
+	static constexpr uintptr_t alarmhi_reg = timer_base + detail::TxALARMHI_OFFSET;
+	static constexpr uintptr_t loadlo_reg  = timer_base + detail::TxLOADLO_OFFSET;
+	static constexpr uintptr_t loadhi_reg  = timer_base + detail::TxLOADHI_OFFSET;
+	static constexpr uintptr_t load_reg    = timer_base + detail::TxLOAD_OFFSET;
+
+	static constexpr uintptr_t int_ena_reg = group_base + detail::TIMG_INT_ENA_OFFSET;
+	static constexpr uintptr_t int_clr_reg = group_base + detail::TIMG_INT_CLR_OFFSET;
+	static constexpr uint32_t  int_bit     = (1U << Index);
+
+	static constexpr InterruptSource intr_source = []() constexpr -> InterruptSource
+	{
+		if constexpr (Group == 0 && Index == 0) return InterruptSource::Tg0T0;
+		if constexpr (Group == 0 && Index == 1) return InterruptSource::Tg0T1;
+		if constexpr (Group == 1 && Index == 0) return InterruptSource::Tg1T0;
+		return InterruptSource::Tg1T1;
+	}();
+
+	static constexpr uint8_t cpu_intr_line = (Index == 0)
+		? detail::CPU_INTR_TIMER0
+		: detail::CPU_INTR_TIMER1;
+
+public:
+	// Initialize timer with a 16-bit prescaler divider (2..65536)
+	// At 40 MHz APB_CLK: divider = 40 -> 1 tick = 1 us; divider = 2 -> 1 tick = 50 ns
+	template <uint32_t Divider = 40, TimerMode Mode = TimerMode::Periodic>
+	static void init()
+	{
+		static_assert(Divider >= 2 && Divider <= 65536, "ESP32 hardware timer must be between 2 and 65536.");
+
+		// Stop timer and clear any pending interrupts
+		detail::mmio_write(config_reg, 0);
+		detail::mmio_clear_bits(int_ena_reg, int_bit);
+		detail::mmio_write(int_clr_reg, int_bit);
+
+		// Reset 64-bit counter load value to 0 and trigger rreload
+		detail::mmio_write(loadlo_reg, 0);
+		detail::mmio_write(loadhi_reg, 0);
+		detail::mmio_write(load_reg, 1);
+
+		constexpr uint32_t div_bits = ((Divider == 65536 ? 0U : Divider) & 0xFFFFU) << detail::Tx_DIVIDER_SHIFT;
+		constexpr uint32_t reload_bit = (Mode == TimerMode::Periodic) ? detail::Tx_AUTORELOAD : 0U;
+
+		// Count up, level-triggered interrupt ready, stopped until start()
+		uint32_t cfg = detail::Tx_INCREASE | detail::Tx_LEVEL_INT_EN | div_bits | reload_bit;
+		detail::mmio_write(config_reg, cfg);
+	}
+
+	static void start()
+	{
+		detail::mmio_set_bits(config_reg, detail::Tx_EN);
+	}
+
+	static void stop()
+	{
+		detail::mmio_clear_bits(config_reg, detail::Tx_EN);
+	}
+
+	static void reset()
+	{
+		detail::mmio_write(loadlo_reg, 0);
+		detail::mmio_write(loadhi_reg, 0);
+		detail::mmio_write(load_reg, 1);
+	}
+
+	// Atomically latch and read the 64-bit counter value in ticks
+	static uint64_t ticks()
+	{
+		detail::mmio_write(update_reg, 1);
+		uint32_t lo = detail::mmio_read(lo_reg);
+		uint32_t hi = detail::mmio_read(hi_reg);
+		return (static_cast<uint64_t>(hi) << 32) | lo;
+	}
+
+	// Blocking microsecond delay using harware ticks (assumes 1 MHz / 1us tick rate)
+	static void delay_us(uint32_t us)
+	{
+		uint64_t start_tick = ticks();
+		while ((ticks() - start_tick) < us)
+		{
+			asm volatile("nop");
+		}
+	}
+
+	// Set 64-bit alarm threshold in timer ticks and attach ISR
+	static void attach_alarm(uint64_t alarm_ticks, detail::TimerIsrCallback handler)
+	{
+		detail::timer_isr_table[Group][Index] = handler;
+
+		// Disarm alarm while updating 64-bit threshold
+		detail::mmio_clear_bits(config_reg, detail::Tx_ALARM_EN);
+		detail::mmio_write(int_clr_reg, int_bit);
+
+		detail::mmio_write(alarmlo_reg, static_cast<uint32_t>(alarm_ticks & 0xFFFFFFFFULL));
+		detail::mmio_write(alarmhi_reg, static_cast<uint32_t>(alarm_ticks >> 32));
+
+		// Route peripheral interrupt source to PRO_CPU Level-1 interrupt line
+		InterruptController::attach_cpu_interrupt(
+				intr_source,
+				cpu_intr_line,
+				&detail::timer_dispatch_isr<Group, Index>
+				);
+
+		// Enable group timer interrupt and arm alarm
+		detail::mmio_set_bits(int_ena_reg, int_bit);
+		detail::mmio_set_bits(config_reg, detail::Tx_ALARM_EN);
+	}
+
+	// Fast ISR-safe alarm update (assumes attach_alarm was already called once at init)
+	static void rearm_alarm(uint64_t alarm_ticks)
+	{
+		detail::mmio_clear_bits(config_reg, detail::Tx_ALARM_EN | detail::Tx_EN);
+		detail::mmio_write(int_clr_reg, int_bit);
+
+		detail::mmio_write(loadlo_reg, 0);
+		detail::mmio_write(loadhi_reg, 0);
+		detail::mmio_write(load_reg, 1);
+
+		detail::mmio_write(alarmlo_reg, static_cast<uint32_t>(alarm_ticks & 0xFFFFFFFFULL));
+		detail::mmio_write(alarmhi_reg, static_cast<uint32_t>(alarm_ticks >> 32));
+
+		detail::mmio_set_bits(config_reg, detail::Tx_ALARM_EN | detail::Tx_EN);
+	}
+
+	static void detach_alarm()
+	{
+		detail::mmio_clear_bits(config_reg, detail::Tx_ALARM_EN);
+		detail::mmio_clear_bits(int_ena_reg, int_bit);
+		detail::mmio_write(int_clr_reg, int_bit);
+		detail::timer_isr_table[Group][Index] = nullptr;
+	}
+};
+
+using Timer0_0 = Timer<0, 0>;	// TIMG0 Timer 0
+using Timer0_1 = Timer<0, 1>;	// TIMG0 Timer 1
+using Timer1_0 = Timer<1, 0>;	// TIMG1 Timer 0
+using Timer1_1 = Timer<1, 1>;	// TIMG1 TImer 1
+
+} // namespace esp32::hal
+
+#endif
+
+==> ./include/freestanding_mem.hpp <==
+
+
+#ifndef FREESTANDING_MEM_HPP
+#define FREESTANDING_MEM_HPP
+
+#include <cstddef>
+#include <cstdint>
+
+extern "C" {
+
+__attribute__((used))
+inline void* memcpy(void* dest, const void* src, size_t n)
+{
+	auto* d = static_cast<uint8_t*>(dest);
+	const auto* s = static_cast<const uint8_t*>(src);
+	for (size_t i = 0; i < n; ++i)
+	{
+		d[i] = s[i];
+	}
+	return dest;
+}
+
+__attribute__((used))
+inline void* memset(void* dest, int c, size_t n)
+{
+	auto* d = static_cast<uint8_t*>(dest);
+	for (size_t i = 0; i < n; ++i)
+	{
+		d[i] = static_cast<uint8_t>(c);
+	}
+	return dest;
+}
+
+__attribute__((used))
+inline void* memmove(void* dest, const void* src, size_t n)
+{
+	auto* d = static_cast<uint8_t*>(dest);
+	const auto* s = static_cast<const uint8_t*>(src);
+	if (d < s)
+	{
+		for (size_t i = 0; i < n; ++i)
+		{
+			d[i] = s[i];
+		}
+	}
+	else if (d > s)
+	{
+		for (size_t i = 0; i < n; ++i)
+		{
+			d[i] = s[i];
+		}
+	}
+	else if (d > s)
+	{
+		for (size_t i = n; i > 0; --i)
+		{
+			d[i - 1] = s[i - 1];
+		}
+	}
+	return dest;
+}
+
+__attribute__((used))
+inline int memcmp(const void* s1, const void* s2, size_t n)
+{
+	const auto* a = static_cast<const uint8_t*>(s1);
+	const auto* b = static_cast<const uint8_t*>(s2);
+	for (size_t i = 0; i < n; ++i)
+	{
+		if (a[i] != b[i])
+		{
+			return (a[i] < b[i]) ? -1 : 1;
+		}
+	}
+	return 0;
+}
+
+} // extern "C"
+
+#endif
+
+==> ./include/spi.hpp <==
+#ifndef SPI_HPP
+#define SPI_HPP
+
+#include <cstddef>
+#include <cstdint>
+#include "mmio.hpp"
+#include "gpio.hpp"
+
+namespace esp32::hal {
+
+enum class SpiBus : uint8_t
+{
+	Spi2 = 2,	// HSPI (0x3FF64000)
+	Spi3 = 3	// VSPI (0x3FF65000)
+};
+
+enum class SpiMode : uint8_t
+{
+	Mode0 = 0,	// CPOL = 0, CPHA = 0 (Idle Low, Sample Rising)
+	Mode1 = 1,	// CPOL = 0, CPHA = 1 (Idle Low, Sample Falling)
+	Mode2 = 2,	// CPOL = 1, CPHA = 0 (Idle High, Sample Falling)
+	Mode3 = 3	// CPOL = 1, CPHA = 1 (Idle High, Sample Rising)
+};
+
+namespace detail
+{
+
+// SPI Peripheral Base Addresses
+constexpr uintptr_t SPI2_BASE = 0x3FF64000;
+constexpr uintptr_t SPI3_BASE = 0x3FF65000;
+
+// DPORT Peripheral Clock & Reset Registers
+constexpr uintptr_t DPORT_PERIP_CLK_EN_REG = 0x3FF000C0;
+constexpr uintptr_t DPORT_PERIP_RST_EN_REG = 0x3FF000C4;
+constexpr uint32_t  DPORT_SPI2_CLK_BIT     = (1U << 6);		// SPI2 (HSPI)
+constexpr uint32_t  DPORT_SPI3_CLK_BIT     = (1U << 16);	// SPI3 (VSPI)
+
+// SPI Register Offsets (relative to SPI2_BASE or SPI3_BASE)
+constexpr uintptr_t SPI_CMD_OFFSET         = 0x0000;
+constexpr uintptr_t SPI_ADDR_OFFSET        = 0x0004;
+constexpr uintptr_t SPI_CTRL_OFFSET        = 0x0008;
+constexpr uintptr_t SPI_CTRL1_OFFSET       = 0x000C;
+constexpr uintptr_t SPI_RD_STATUS_OFFSET   = 0x0010;
+constexpr uintptr_t SPI_CTRL2_OFFSET       = 0x0014;
+constexpr uintptr_t SPI_CLOCK_OFFSET       = 0x0018;
+constexpr uintptr_t SPI_USER_OFFSET        = 0x001C;
+constexpr uintptr_t SPI_USER1_OFFSET       = 0x0020;
+constexpr uintptr_t SPI_USER2_OFFSET       = 0x0024;
+constexpr uintptr_t SPI_MOSI_DLEN_OFFSET   = 0x0028;
+constexpr uintptr_t SPI_MISO_DLEN_OFFSET   = 0x002C;
+constexpr uintptr_t SPI_SLV_WR_ST_OFFSET   = 0x0030;
+constexpr uintptr_t SPI_PIN_OFFSET         = 0x0034;
+constexpr uintptr_t SPI_SLAVE_OFFSET       = 0x0038;
+constexpr uintptr_t SPI_W0_OFFSET          = 0x0080;	// W0..W15 (16 x 32-bit words = 64 bytes)
+
+// SPI_CMD_REG bits
+constexpr uint32_t SPI_USR_BIT             = (1U << 18);	// Start user-defined SPI transaction
+
+// SPI_CLOCK_REG bits
+constexpr uint32_t SPI_CLK_EQU_SYSCLK      = (1U << 31);	// 1 = bypass prescaler (APB_CLK)
+constexpr uint32_t SPI_CLKDIV_PRE_SHIFT    = 18;
+constexpr uint32_t SPI_CLKCNT_N_SHIFT      = 12;
+constexpr uint32_t SPI_CLKCNT_H_SHIFT      = 6;
+constexpr uint32_t SPI_CLKCNT_L_SHIFT      = 0;
+
+// SPI_USER_REG bits
+constexpr uint32_t SPI_DOUTDIN             = (1U << 0);		// Full-duplex simultaneous TX/RX
+constexpr uint32_t SPI_CS_HOLD             = (1U << 5);		// Keep CS active after data phase
+constexpr uint32_t SPI_CS_SETUP            = (1U << 4);		// Setup time before first clock edge
+constexpr uint32_t SPI_CK_OUT_EDGE         = (1U << 7);		// Output clock phase (CPHA)
+constexpr uint32_t SPI_USR_MISO            = (1U << 28);	// Enable MISO data phase
+constexpr uint32_t SPI_USR_MOSI            = (1U << 27);	// Enable MOSI data phase
+
+// SPI_PIN_REG bits
+constexpr uint32_t SPI_CS1_DIS             = (1U << 1);
+constexpr uint32_t SPI_CS2_DIS             = (1U << 2);
+constexpr uint32_t SPI_CK_IDLE_EDGE        = (1U << 29);	// Clock idle polarity (CPOL)
+
+// GPIO Matrix Input / Output Signal Indices
+constexpr uintptr_t GPIO_FUNC0_IN_SEL_CFG_REG = GPIO_BASE + 0x0130;
+constexpr uint32_t  GPIO_SIG_IN_SEL_BIT       = (1U << 7);	// Route input signal through GPIO Matrix
+
+constexpr uint8_t SPI2_CLK_OUT_IDX  = 8;
+constexpr uint8_t SPI2_MOSI_OUT_IDX = 9;
+constexpr uint8_t SPI2_MISO_IN_IDX  = 9;
+constexpr uint8_t SPI2_CS0_OUT_IDX  = 11;
+
+constexpr uint8_t SPI3_CLK_OUT_IDX  = 63;
+constexpr uint8_t SPI3_MOSI_OUT_IDX = 64;
+constexpr uint8_t SPI3_MISO_IN_IDX  = 64;
+constexpr uint8_t SPI3_CS0_OUT_IDX  = 65;
+
+// Current APB_CLK frequency (40 MHz crystal)
+constexpr uint32_t SPI_APB_CLK_HZ   = 40'000'000U;
+
+} // namespace detail
+
+template <SpiBus Bus, uint8_t SclkPin, uint8_t MosiPin, uint8_t MisoPin, uint8_t CsPin>
+class SpiMaster
+{
+	static_assert(Bus == SpiBus::Spi2 || Bus == SpiBus::Spi3,
+			"Only Spi2 (HSPI) and Spi3 (VSPI) are available for user peripherals.");
+	static_assert(SclkPin < 34 && MosiPin < 34 && CsPin < 34,
+			"SCLK, MOSI, and CS pins must be output-capable (GPIO 0..33).");
+	static_assert(MisoPin < 40, "MISO pin must be valid GPIO 0..39.");
+
+	static constexpr uintptr_t base          = (Bus == SpiBus::Spi2) ? detail::SPI2_BASE : detail::SPI3_BASE;
+	static constexpr uintptr_t cmd_reg       = base + detail::SPI_CMD_OFFSET;
+	static constexpr uintptr_t ctrl_reg      = base + detail::SPI_CTRL_OFFSET;
+	static constexpr uintptr_t ctrl2_reg     = base + detail::SPI_CTRL2_OFFSET;
+	static constexpr uintptr_t clock_reg     = base + detail::SPI_CLOCK_OFFSET;
+	static constexpr uintptr_t user_reg      = base + detail::SPI_USER_OFFSET;
+	static constexpr uintptr_t user1_reg     = base + detail::SPI_USER1_OFFSET;
+	static constexpr uintptr_t user2_reg     = base + detail::SPI_USER2_OFFSET;
+	static constexpr uintptr_t mosi_dlen_reg = base + detail::SPI_MOSI_DLEN_OFFSET;
+	static constexpr uintptr_t miso_dlen_reg = base + detail::SPI_MISO_DLEN_OFFSET;
+	static constexpr uintptr_t pin_reg       = base + detail::SPI_PIN_OFFSET;
+	static constexpr uintptr_t slave_reg     = base + detail::SPI_SLAVE_OFFSET;
+	static constexpr uintptr_t w0_reg        = base + detail::SPI_W0_OFFSET;
+
+	static constexpr uint32_t clk_en_bit     = (Bus == SpiBus::Spi2)
+		? detail::DPORT_SPI2_CLK_BIT
+		: detail::DPORT_SPI3_CLK_BIT;
+
+	static constexpr uint8_t clk_out_idx     = (Bus == SpiBus::Spi2) ? detail::SPI2_CLK_OUT_IDX  : detail::SPI3_CLK_OUT_IDX;
+	static constexpr uint8_t mosi_out_idx    = (Bus == SpiBus::Spi2) ? detail::SPI2_MOSI_OUT_IDX : detail::SPI3_MOSI_OUT_IDX;
+	static constexpr uint8_t miso_in_idx     = (Bus == SpiBus::Spi2) ? detail::SPI2_MISO_IN_IDX  : detail::SPI3_MISO_IN_IDX;
+	static constexpr uint8_t cs0_out_idx     = (Bus == SpiBus::Spi2) ? detail::SPI2_CS0_OUT_IDX  : detail::SPI3_CS0_OUT_IDX;
+
+public:
+	// Initialize SPI Master peripheral, route pins via GPIO Matrix, and set clock + SPI mode.
+	// At 40 MHz APB_CLK: ClockHz = 1'000'000 -> 1 MHz, 10'000'000 -> 10 MHz, 20'000'000 -> 20 MHz.
+	template <uint32_t ClockHz = 1'000'000, SpiMode Mode = SpiMode::Mode0>
+	static void init()
+	{
+		static_assert(ClockHz > 0 && ClockHz <= detail::SPI_APB_CLK_HZ,
+				"SPI clock must be between 1 Hz and 40 MHz.");
+
+		// 1. Enable SPI2/SPI3 peripheral clock and release reset in DPORT
+		detail::mmio_set_bits(detail::DPORT_PERIP_CLK_EN_REG, clk_en_bit);
+		detail::mmio_clear_bits(detail::DPORT_PERIP_RST_EN_REG, clk_en_bit);
+
+		// 2. Configure GPIO pins and attach to SPI signals via GPIO Matrix
+		Gpio<SclkPin>::template init<PinMode::Output>();
+		Gpio<MosiPin>::template init<PinMode::Output>();
+		Gpio<CsPin>::template init<PinMode::Output>();
+		Gpio<MisoPin>::template init<PinMode::Input>();
+
+		detail::mmio_write(detail::GPIO_FUNC0_OUT_SEL_CFG_REG + (4U * SclkPin), clk_out_idx);
+		detail::mmio_write(detail::GPIO_FUNC0_OUT_SEL_CFG_REG + (4U * MosiPin), mosi_out_idx);
+		detail::mmio_write(detail::GPIO_FUNC0_OUT_SEL_CFG_REG + (4U * CsPin),   cs0_out_idx);
+		detail::mmio_write(detail::GPIO_FUNC0_IN_SEL_CFG_REG  + (4U * miso_in_idx),
+				detail::GPIO_SIG_IN_SEL_BIT | (MisoPin & 0x3FU));
+
+		// 3. Configure Master mode, MSB-first bit order, and clean control registers
+		detail::mmio_write(slave_reg, 0);	// Master mode (bit 30 = 0)
+		detail::mmio_write(ctrl_reg, 0);	// MSB-first TX and RX
+		detail::mmio_write(ctrl2_reg, 0);
+		detail::mmio_write(user1_reg, 0);
+		detail::mmio_write(user2_reg, 0);
+
+		// 4. Configure SPI Clock Polarity (CPOL) and Phase (CPHA)
+		constexpr bool cpol = (Mode == SpiMode::Mode2 || Mode == SpiMode::Mode3);
+		constexpr bool cpha = (Mode == SpiMode::Mode1 || Mode == SpiMode::Mode3);
+
+		uint32_t pin_val = detail::SPI_CS1_DIS | detail::SPI_CS2_DIS;
+		if constexpr (cpol)
+		{
+			pin_val |= detail::SPI_CK_IDLE_EDGE;
+		}
+		detail::mmio_write(pin_reg, pin_val);
+
+		uint32_t user_val = detail::SPI_DOUTDIN | detail::SPI_CS_SETUP | detail::SPI_CS_HOLD
+		                  | detail::SPI_USR_MOSI | detail::SPI_USR_MISO;
+		if constexpr (cpha)
+		{
+			user_val |= detail::SPI_CK_OUT_EDGE;
+		}
+		detail::mmio_write(user_reg, user_val);
+
+		// 5. Configure SPI Clock Divider from 40 MHz APB_CLK
+		set_clock<ClockHz>();
+	}
+
+	template <uint32_t ClockHz>
+	static void set_clock()
+	{
+		if constexpr (ClockHz >= detail::SPI_APB_CLK_HZ)
+		{
+			detail::mmio_write(clock_reg, detail::SPI_CLK_EQU_SYSCLK);
+		}
+		else
+		{
+			// Find integer divider N = APB_CLK / ClockHz (clamped to 2..64 for single-stage prescaler)
+			constexpr uint32_t total_div = (detail::SPI_APB_CLK_HZ + (ClockHz / 2U)) / ClockHz;
+			constexpr uint32_t pre = (total_div > 64U) ? ((total_div + 63U) / 64U) : 1U;
+			constexpr uint32_t n   = (total_div / pre) < 2U ? 2U : (total_div / pre);
+			constexpr uint32_t h   = (n / 2U) - 1U;
+			constexpr uint32_t l   = n - 1U;
+
+			constexpr uint32_t clk_val =
+				(((pre - 1U) & 0x1FFFU) << detail::SPI_CLKDIV_PRE_SHIFT) |
+				(((n   - 1U) & 0x3FU)   << detail::SPI_CLKCNT_N_SHIFT)   |
+				((h          & 0x3FU)   << detail::SPI_CLKCNT_H_SHIFT)   |
+				((l          & 0x3FU)   << detail::SPI_CLKCNT_L_SHIFT);
+
+			detail::mmio_write(clock_reg, clk_val);
+		}
+	}
+
+	// Full-duplex multi-byte transfer (1..64 bytes per hardware burst, automatic CS0 framing)
+	static void transfer(const uint8_t* tx_buf, uint8_t* rx_buf, size_t len)
+	{
+		if (len == 0)
+		{
+			return;
+		}
+
+		// Process in chunks of up to 64 bytes (16 x 32-bit W0..W15 registers)
+		size_t offset = 0;
+		while (offset < len)
+		{
+			size_t chunk = (len - offset > 64U) ? 64U : (len - offset);
+			uint32_t bit_len = static_cast<uint32_t>(chunk * 8U) - 1U;
+
+			detail::mmio_write(mosi_dlen_reg, bit_len);
+			detail::mmio_write(miso_dlen_reg, bit_len);
+
+			// Load TX bytes into W0..W15 (little-endian 32-bit words; byte 0 shifts out first)
+			size_t words = (chunk + 3U) / 4U;
+			for (size_t w = 0; w < words; ++w)
+			{
+				uint32_t word = 0;
+				for (size_t b = 0; b < 4U; ++b)
+				{
+					size_t idx = offset + (w * 4U) + b;
+					uint8_t byte_val = (tx_buf && idx < len) ? tx_buf[idx] : 0x00U;
+					word |= (static_cast<uint32_t>(byte_val) << (b * 8U));
+				}
+				detail::mmio_write(w0_reg + (w * 4U), word);
+			}
+
+			// Trigger hardware transfer and wait for completion
+			detail::mmio_set_bits(cmd_reg, detail::SPI_USR_BIT);
+			while (detail::mmio_read(cmd_reg) & detail::SPI_USR_BIT)
+			{
+				asm volatile("nop");
+			}
+
+			// Read back RX bytes from W0..W15
+			if (rx_buf)
+			{
+				for (size_t w = 0; w < words; ++w)
+				{
+					uint32_t word = detail::mmio_read(w0_reg + (w * 4U));
+					for (size_t b = 0; b < 4U; ++b)
+					{
+						size_t idx = offset + (w * 4U) + b;
+						if (idx < len)
+						{
+							rx_buf[idx] = static_cast<uint8_t>((word >> (b * 8U)) & 0xFFU);
+						}
+					}
+				}
+			}
+
+			offset += chunk;
+		}
+	}
+
+	// Fast 8-bit full-duplex transfer (MSB-first)
+	static uint8_t transfer8(uint8_t tx)
+	{
+		uint8_t rx = 0;
+		transfer(&tx, &rx, 1);
+		return rx;
+	}
+
+	// Fast 16-bit full-duplex transfer (MSB-first, ideal for 12/16-bit ADCs)
+	static uint16_t transfer16(uint16_t tx)
+	{
+		uint8_t tx_bytes[2] = {
+			static_cast<uint8_t>((tx >> 8) & 0xFFU),
+			static_cast<uint8_t>(tx & 0xFFU)
+		};
+		uint8_t rx_bytes[2] = {0, 0};
+		transfer(tx_bytes, rx_bytes, 2);
+		return (static_cast<uint16_t>(rx_bytes[0]) << 8) | rx_bytes[1];
+	}
+
+	// Fast 24-bit full-duplex transfer (MSB-first, ideal for MCP3208 / 18-bit / 24-bit ADCs)
+	static uint32_t transfer24(uint32_t tx)
+	{
+		uint8_t tx_bytes[3] = {
+			static_cast<uint8_t>((tx >> 16) & 0xFFU),
+			static_cast<uint8_t>((tx >> 8)  & 0xFFU),
+			static_cast<uint8_t>(tx & 0xFFU)
+		};
+		uint8_t rx_bytes[3] = {0, 0, 0};
+		transfer(tx_bytes, rx_bytes, 3);
+		return (static_cast<uint32_t>(rx_bytes[0]) << 16)
+		     | (static_cast<uint32_t>(rx_bytes[1]) << 8)
+		     | static_cast<uint32_t>(rx_bytes[2]);
+	}
+
+	// Fast 32-bit full-duplex transfer (MSB-first, ideal for 32-bit ADC frames)
+	static uint32_t transfer32(uint32_t tx)
+	{
+		uint8_t tx_bytes[4] = {
+			static_cast<uint8_t>((tx >> 24) & 0xFFU),
+			static_cast<uint8_t>((tx >> 16) & 0xFFU),
+			static_cast<uint8_t>((tx >> 8)  & 0xFFU),
+			static_cast<uint8_t>(tx & 0xFFU)
+		};
+		uint8_t rx_bytes[4] = {0, 0, 0, 0};
+		transfer(tx_bytes, rx_bytes, 4);
+		return (static_cast<uint32_t>(rx_bytes[0]) << 24)
+		     | (static_cast<uint32_t>(rx_bytes[1]) << 16)
+		     | (static_cast<uint32_t>(rx_bytes[2]) << 8)
+		     | static_cast<uint32_t>(rx_bytes[3]);
+	}
+};
+
+// Convenient default VSPI (SPI3: SCLK=18, MOSI=23, MISO=19, CS=5) and HSPI (SPI2: SCLK=14, MOSI=13, MISO=12, CS=15)
+using VspiDefault = SpiMaster<SpiBus::Spi3, 18, 23, 19, 5>;
+using HspiDefault = SpiMaster<SpiBus::Spi2, 14, 13, 12, 15>;
+
+} // namespace esp32::hal
+
+#endif
+
+==> ./include/ads868x.h <==
+#ifndef ADS868X_H
+#define ADS868X_H
+
+#include <stdint.h>
+#include <stdbool.h>
+
+/* Register Addresses (Base 32-bit word addresses) */
+#define ADS868X_REG_DEVICE_ID       0x00U
+#define ADS868X_REG_RST_PWRCTL      0x04U
+#define ADS868X_REG_SDI_CTL         0x08U
+#define ADS868X_REG_SDO_CTL         0x0CU
+#define ADS868X_REG_DATAOUT_CTL     0x10U
+#define ADS868X_REG_RANGE_SEL       0x14U
+#define ADS868X_REG_ALARM           0x20U
+#define ADS868X_REG_ALARM_H_TH      0x24U
+#define ADS868X_REG_ALARM_L_TH      0x28U
+
+/* Command Opcodes (Upper 7 bits of 32-bit frame) */
+#define ADS868X_CMD_NOP             0x00U
+#define ADS868X_CMD_CLEAR_HWORD     0xC0U /* 11000_00 */
+#define ADS868X_CMD_READ_HWORD      0xC8U /* 11001_00 */
+#define ADS868X_CMD_READ_BYTE       0x48U /* 01001_00 */
+#define ADS868X_CMD_WRITE_HWORD     0xD0U /* 11010_00 */
+#define ADS868X_CMD_WRITE_MSBYTE    0xD2U /* 11010_01 */
+#define ADS868X_CMD_WRITE_LSBYTE    0xD4U /* 11010_10 */
+#define ADS868X_CMD_SET_HWORD       0xD8U /* 11011_00 */
+
+/* Protection Key for RST_PWRCTL_REG (0x05) */
+#define ADS868X_WKEY_UNLOCK         0x69U
+
+/* Input Voltage Ranges (RANGE_SEL[3:0] in RANGE_SEL_REG) */
+typedef enum {
+    ADS868X_RANGE_BIPOLAR_3_VREF     = 0x00U, /* +/- 12.288 V (with 4.096V ref) */
+    ADS868X_RANGE_BIPOLAR_2_5_VREF   = 0x01U, /* +/- 10.240 V */
+    ADS868X_RANGE_BIPOLAR_1_5_VREF   = 0x02U, /* +/-  6.144 V */
+    ADS868X_RANGE_BIPOLAR_1_25_VREF  = 0x03U, /* +/-  5.120 V */
+    ADS868X_RANGE_BIPOLAR_0_625_VREF = 0x04U, /* +/-  2.560 V */
+    ADS868X_RANGE_UNIPOLAR_3_VREF    = 0x08U, /* 0 to 12.288 V */
+    ADS868X_RANGE_UNIPOLAR_2_5_VREF  = 0x09U, /* 0 to 10.240 V */
+    ADS868X_RANGE_UNIPOLAR_1_5_VREF  = 0x0AU, /* 0 to  6.144 V */
+    ADS868X_RANGE_UNIPOLAR_1_25_VREF = 0x0BU  /* 0 to  5.120 V */
+} ads868x_range_t;
+
+/* Hardware Abstraction Callbacks */
+typedef struct {
+    /* Transfer 4 bytes (MSB first) over SPI Mode 0, toggling CONVST/CS low before and high after */
+    int  (*spi_transfer32)(const uint8_t tx[4], uint8_t rx[4], void *ctx);
+    /* Optional: Control RST pin (pass NULL if tied to DVDD) */
+    void (*set_rst)(bool high, void *ctx);
+    /* Optional: Read RVS pin state (pass NULL to use delay_us instead) */
+    bool (*get_rvs)(void *ctx);
+    /* Delay in microseconds */
+    void (*delay_us)(uint32_t us, void *ctx);
+    /* User context pointer passed to callbacks */
+    void *ctx;
+} ads868x_hal_t;
+
+/* Device Handle */
+typedef struct {
+    ads868x_hal_t hal;
+    ads868x_range_t current_range;
+    float vref;            /* Reference voltage in Volts (default 4.096f) */
+    uint32_t t_conv_us;    /* Max conversion time in us (1 for 8681/8685, 5 for 8689) */
+} ads868x_t;
+
+/* Public API */
+int ads868x_init(ads868x_t *dev, const ads868x_hal_t *hal, float vref, uint32_t t_conv_us);
+int ads868x_hw_reset(ads868x_t *dev);
+int ads868x_write_hword(ads868x_t *dev, uint8_t reg_addr, uint16_t data);
+int ads868x_write_byte(ads868x_t *dev, uint8_t reg_addr, uint8_t data);
+int ads868x_read_hword(ads868x_t *dev, uint8_t reg_addr, uint16_t *data);
+int ads868x_set_range(ads868x_t *dev, ads868x_range_t range, bool use_external_ref);
+int ads868x_read_raw(ads868x_t *dev, uint16_t *raw_code, uint16_t *flags);
+float ads868x_code_to_volts(const ads868x_t *dev, uint16_t raw_code);
+
+#endif /* ADS868X_H */
+
+==> ./include/interrupts.hpp <==
+
+
+#ifndef INTERRUPTS_HPP
+#define INTERRUPTS_HPP
+
+#include <cstdint>
+#include "mmio.hpp"
+
+extern "C" uint32_t _vectors_start;
+
+namespace esp32::hal {
+
+enum class InterruptSource : uint8_t
+{
+	GpioPro = 22,	// ETS_GPIO_INTR_SOURCE (GPIO interrupt to PRO_CPU)
+	Tg0T0   = 14,	// ETS_TG0_T0_LEVEL_INTR_SOURCE (TIMG0 Timer 0)
+	Tg0T1   = 15,	// ETS_TG0_T1_LEVEL_INTR_SOURCE (TIMG0 Timer 1)
+	Tg1T0   = 16,	// ETS_TG1_T0_LEVEL_INTR_SOURCE (TIMG1 Timer 0)
+	Tg1T1   = 17	// ETS_TG1_T1_LEVEL_INTR_SOURCE (TIMG1 Timer 1)
+};
+
+namespace detail
+{
+
+// PRO_CPU Interrupt Matrix Base (maps peripheral source -> CPU interrupt 0..31)
+constexpr uintptr_t DPORT_PRO_INTR_MAP_BASE = 0x3FF00104;
+
+// Free Level-1 external CPU interrupt lines on Xtensa LX6
+constexpr uint8_t CPU_INTR_GPIO   = 9;
+constexpr uint8_t CPU_INTR_TIMER0 = 13;
+constexpr uint8_t CPU_INTR_TIMER1 = 17;
+
+using IsrCallback = void(*)();
+inline IsrCallback cpu_isr_table[32] = {};
+
+} // namespace detail
+
+class InterruptController
+{
+public:
+	static void init()
+	{
+		// Dissable global interrupts while installing VECBASE (PS.INTLEVEL = 15)
+		uint32_t old_ps;
+		asm volatile("rsil %0, 15" : "=a"(old_ps));
+
+		// Point VECBASE to 1024-byte aligned vector table at 0x40080000
+		uintptr_t vecbase = reinterpret_cast<uintptr_t>(&_vectors_start);
+		asm volatile("wsr.vecbase %0\n"
+				"rsync\n" : : "a"(vecbase));
+
+		// Clear any stale edge-triggered CPU interrupts and mask all lines initially
+		uint32_t zero = 0;
+		uint32_t all  = 0xFFFFFFFFU;
+		asm volatile("wsr.intenable %0\n"
+				"wsr.intclear %1\n"
+				"rsync\n" : : "a"(zero), "a"(all));
+
+		// Enable global interrupts (PS.INTLEVEL = 0)
+		asm volatile("rsil %0, 0" : "=a"(old_ps));
+	}
+
+	static void attach_cpu_interrupt(InterruptSource source, uint8_t cpu_intr, detail::IsrCallback handler)
+	{
+		if (cpu_intr >= 32)
+		{
+			return;
+		}
+
+		detail::cpu_isr_table[cpu_intr] = handler;
+
+		// Map peripheral interrupt source to the chosen PRO_CPU interrupt line
+		uintptr_t map_reg = detail::DPORT_PRO_INTR_MAP_BASE + (4U * static_cast<uint8_t>(source));
+		detail::mmio_write(map_reg, cpu_intr);
+
+		// Enable that CPU interrupt bit in Xtensa INTENABLE
+		uint32_t intenable;
+		asm volatile("rsr.intenable %0" : "=a"(intenable));
+		intenable |= (1U << cpu_intr);
+		asm volatile("wsr.intenable %0\n"
+				"rsync\n" : : "a"(intenable));
+	}
+
+	static void disable_all()
+	{
+		uint32_t old_ps;
+		asm volatile("rsil %0, 15" : "=a"(old_ps));
+	}
+
+	static void enable_all()
+	{
+		uint32_t old_ps;
+		asm volatile("rsil %0, 0" : "=a"(old_ps));
+	}
+};
+
+extern "C" __attribute__((used)) inline void xtensa_level1_dispatch()
+{
+	uint32_t status;
+	uint32_t enabled;
+	asm volatile("rsr.interrupt %0" : "=a"(status));
+	asm volatile("rsr.intenable %0" : "=a"(enabled));
+
+	uint32_t pending = status & enabled;
+	while (pending != 0)
+	{
+		uint32_t bit = static_cast<uint32_t>(__builtin_ctz(pending));
+		uint32_t mask = (1U << bit);
+
+		// Acknowlede edge-triggered CPU interrupt bit before invoking handler
+		asm volatile("wsr.intclear %0\n"
+				"rsync\n" : : "a"(mask));
+
+		if (detail::cpu_isr_table[bit])
+		{
+			detail::cpu_isr_table[bit]();
+		}
+
+		pending &= ~mask;
+	}
+}
+
+} // namespace esp::hal
+
+// Xtensa LX6 Vector Table placed at VECBASE (0x40080000)
+// Level-1 Interrupt Vector sits at VECBASE + 0x340
+asm(
+	".section .vectors, \"ax\"\n"
+	".align 1024\n"
+	".global _xtensa_vecbase\n"
+	"_xtensa_vecbase:\n"
+
+	// 0x000: WindowOverflow4
+	".org _xtensa_vecbase + 0x000\n"
+	"j .\n"
+
+	// 0x040: WindowUnderflow4
+	".org _xtensa_vecbase + 0x040\n"
+	"j .\n"
+
+	// 0x080: WindowOverflow8
+	".org _xtensa_vecbase + 0x080\n"
+	"j .\n"
+
+	// 0x0C0: WindowUnderflow8
+	".org _xtensa_vecbase + 0x0C0\n"
+	"j .\n"
+
+	// 0x100: WindowOverflow12
+	".org _xtensa_vecbase + 0x100\n"
+	"j .\n"
+
+	// 0x140: WindowUnderflow12
+	".org _xtensa_vecbase + 0x140\n"
+	"j .\n"
+
+	// 0x180: Level2InterruptVector
+	".org _xtensa_vecbase + 0x180\n"
+	"rfi 2\n"
+
+	// 0x1C0: Level3InterruptVector
+	".org _xtensa_vecbase + 0x1C0\n"
+	"rfi 3\n"
+
+	// 0x200: Level4InterruptVector
+	".org _xtensa_vecbase + 0x200\n"
+	"rfi 4\n"
+
+	// 0x240: Level5InterruptVector
+	".org _xtensa_vecbase + 0x240\n"
+	"rfi 5\n"
+
+	// 0x280: DebugExceptionVector
+	".org _xtensa_vecbase + 0x280\n"
+	"rfi 6\n"
+
+	// 0x2C0: NMIExceptionVector
+	".org _xtensa_vecbase + 0x2C0\n"
+	"rfi 7\n"
+
+	// 0x300: KernelExceptionVector
+	".org _xtensa_vecbase + 0x300\n"
+	"j .\n"
+
+	// 0x340: UserExceptionVector (Handles Level-1 Interrupts when EXCCAUSE == 4)
+	".org _xtensa_vecbase + 0x340\n"
+	"wsr.excsave1 a0\n"
+	"j _xtensa_level1_entry\n"
+
+	// 0x3C0: DoubleExceptionVector
+	".org _xtensa_vecbase + 0x3C0\n"
+	"j .\n"
+
+	".text\n"
+	".align 4\n"
+	"_xtensa_level1_entry:\n"
+	"addi a1, a1, -64\n"
+	"s32i a2,  a1, 0\n"
+	"s32i a3,  a1, 4\n"
+	"s32i a4,  a1, 8\n"
+	"s32i a5,  a1, 12\n"
+	"s32i a6,  a1, 16\n"
+	"s32i a7,  a1, 20\n"
+	"s32i a8,  a1, 24\n"
+	"s32i a9,  a1, 28\n"
+	"s32i a10, a1, 32\n"
+	"s32i a11, a1, 36\n"
+	"s32i a12, a1, 40\n"
+	"s32i a13, a1, 44\n"
+	"s32i a14, a1, 48\n"
+	"s32i a15, a1, 52\n"
+	"rsr.sar a2\n"
+	"s32i a2,  a1, 56\n"
+	"rsr.excsave1 a2\n"
+	"s32i a2,  a1, 60\n"
+
+	"call0 xtensa_level1_dispatch\n"
+
+	"l32i a2,  a1, 56\n"
+	"wsr.sar a2\n"
+	"l32i a0,  a1, 60\n"
+	"l32i a2,  a1, 0\n"
+	"l32i a3,  a1, 4\n"
+	"l32i a4,  a1, 8\n"
+	"l32i a5,  a1, 12\n"
+	"l32i a6,  a1, 16\n"
+	"l32i a7,  a1, 20\n"
+	"l32i a8,  a1, 24\n"
+	"l32i a9,  a1, 28\n"
+	"l32i a10, a1, 32\n"
+	"l32i a11, a1, 36\n"
+	"l32i a12, a1, 40\n"
+	"l32i a13, a1, 44\n"
+	"l32i a14, a1, 48\n"
+	"l32i a15, a1, 52\n"
+	"addi a1, a1, 64\n"
+	"rfe\n"
+);
+
+#endif
+
+==> ./include/mmio.hpp <==
+
+
+#ifndef MMIO_HPP
+#define MMIO_HPP
+
+#include <cstdint>
+
+namespace esp32::hal::detail {
+
+inline void mmio_write(uintptr_t addr, uint32_t val)
+{
+	*reinterpret_cast<volatile uint32_t*>(addr) = val;
+}
+
+inline uint32_t mmio_read(uintptr_t addr)
+{
+	return *reinterpret_cast<volatile uint32_t*>(addr);
+}
+
+inline void mmio_set_bits(uintptr_t addr, uint32_t mask)
+{
+	mmio_write(addr, mmio_read(addr) | mask);
+}
+
+inline void mmio_clear_bits(uintptr_t addr, uint32_t mask)
+{
+	mmio_write(addr, mmio_read(addr) & ~mask);
+}
+
+inline void mmio_modify(uintptr_t addr, uint32_t clear_mask, uint32_t set_mask)
+{
+	mmio_write(addr, (mmio_read(addr) & ~clear_mask) | set_mask);
+}
+
+} // namespace esp32::hal::detail
+
+#endif
+
+==> ./src/ads868x.c <==
+#include "ads868x.h"
+
+/* Wait for conversion to finish via RVS pin or fixed worst-case delay */
+static void ads868x_wait_conversion(const ads868x_t *dev) {
+    if (dev->hal.get_rvs != NULL) {
+        /* RVS goes low on CONVST/CS rising edge and returns high at EOC */
+        while (!dev->hal.get_rvs(dev->hal.ctx)) {
+            /* Optional: add timeout guard in production */
+        }
+    } else if (dev->hal.delay_us != NULL) {
+        dev->hal.delay_us(dev->t_conv_us, dev->hal.ctx);
+    }
+}
+
+/* Execute a single 32-bit frame and wait for the subsequent conversion */
+static int ads868x_transfer_frame(ads868x_t *dev, uint32_t tx_word, uint32_t *rx_word) {
+    uint8_t tx[4];
+    uint8_t rx[4] = {0};
+
+    tx[0] = (uint8_t)((tx_word >> 24) & 0xFFU);
+    tx[1] = (uint8_t)((tx_word >> 16) & 0xFFU);
+    tx[2] = (uint8_t)((tx_word >>  8) & 0xFFU);
+    tx[3] = (uint8_t)(tx_word & 0xFFU);
+
+    int err = dev->hal.spi_transfer32(tx, rx, dev->hal.ctx);
+    if (err != 0) {
+        return err;
+    }
+
+    /* Rising edge of CONVST/CS at end of spi_transfer32 triggers a conversion */
+    ads868x_wait_conversion(dev);
+
+    if (rx_word != NULL) {
+        *rx_word = ((uint32_t)rx[0] << 24) |
+                   ((uint32_t)rx[1] << 16) |
+                   ((uint32_t)rx[2] <<  8) |
+                   ((uint32_t)rx[3]);
+    }
+    return 0;
+}
+
+int ads868x_init(ads868x_t *dev, const ads868x_hal_t *hal, float vref, uint32_t t_conv_us) {
+    if (!dev || !hal || !hal->spi_transfer32) {
+        return -1;
+    }
+
+    dev->hal = *hal;
+    dev->vref = (vref > 0.0f) ? vref : 4.096f;
+    dev->t_conv_us = (t_conv_us > 0U) ? t_conv_us : 1U;
+    dev->current_range = ADS868X_RANGE_BIPOLAR_3_VREF; /* Default after reset */
+
+    if (dev->hal.set_rst != NULL) {
+        return ads868x_hw_reset(dev);
+    }
+
+    /* Dummy NOP frame to ensure interface is synced and first conversion completes */
+    return ads868x_transfer_frame(dev, 0x00000000U, NULL);
+}
+
+int ads868x_hw_reset(ads868x_t *dev) {
+    if (!dev || !dev->hal.set_rst) {
+        return -1;
+    }
+
+    /* t_wl_RST minimum is 100 ns; t_D_RST_POR is 20 ms */
+    dev->hal.set_rst(false, dev->hal.ctx);
+    dev->hal.delay_us(10U, dev->hal.ctx);
+    dev->hal.set_rst(true, dev->hal.ctx);
+    dev->hal.delay_us(25000U, dev->hal.ctx); /* 25 ms for internal ref & buffer settle */
+
+    dev->current_range = ADS868X_RANGE_BIPOLAR_3_VREF;
+    return 0;
+}
+
+int ads868x_write_hword(ads868x_t *dev, uint8_t reg_addr, uint16_t data) {
+    /* Format: [31:25]=Opcode(7b) | [24:16]=Addr(9b) | [15:0]=Data(16b) */
+    uint32_t cmd = ((uint32_t)(ADS868X_CMD_WRITE_HWORD & 0xFEU) << 24) |
+                   ((uint32_t)(reg_addr & 0xFEU) << 16) |
+                   (uint32_t)data;
+    return ads868x_transfer_frame(dev, cmd, NULL);
+}
+
+int ads868x_write_byte(ads868x_t *dev, uint8_t reg_addr, uint8_t data) {
+    uint32_t cmd;
+    if (reg_addr & 0x01U) {
+        /* Odd address writes MSByte of half-word */
+        cmd = ((uint32_t)(ADS868X_CMD_WRITE_MSBYTE & 0xFEU) << 24) |
+              ((uint32_t)(reg_addr & 0xFEU) << 16) |
+              ((uint32_t)data << 8);
+    } else {
+        /* Even address writes LSByte of half-word */
+        cmd = ((uint32_t)(ADS868X_CMD_WRITE_LSBYTE & 0xFEU) << 24) |
+              ((uint32_t)(reg_addr & 0xFEU) << 16) |
+              (uint32_t)data;
+    }
+    return ads868x_transfer_frame(dev, cmd, NULL);
+}
+
+int ads868x_read_hword(ads868x_t *dev, uint8_t reg_addr, uint16_t *data) {
+    if (!data) {
+        return -1;
+    }
+
+    uint32_t rx_word = 0;
+    uint32_t cmd = ((uint32_t)(ADS868X_CMD_READ_HWORD & 0xFEU) << 24) |
+                   ((uint32_t)(reg_addr & 0xFEU) << 16);
+
+    /* Frame F: Issue READ_HWORD */
+    int err = ads868x_transfer_frame(dev, cmd, NULL);
+    if (err != 0) {
+        return err;
+    }
+
+    /* Frame F+1: Clock out register data in D[31:16] with NOP */
+    err = ads868x_transfer_frame(dev, 0x00000000U, &rx_word);
+    if (err != 0) {
+        return err;
+    }
+
+    *data = (uint16_t)((rx_word >> 16) & 0xFFFFU);
+    return 0;
+}
+
+int ads868x_set_range(ads868x_t *dev, ads868x_range_t range, bool use_external_ref) {
+    uint16_t reg_val = (uint16_t)(range & 0x0FU);
+    if (use_external_ref) {
+        reg_val |= (1U << 6); /* INTREF_DIS = 1 */
+    }
+
+    int err = ads868x_write_hword(dev, ADS868X_REG_RANGE_SEL, reg_val);
+    if (err == 0) {
+        dev->current_range = range;
+    }
+    return err;
+}
+
+int ads868x_read_raw(ads868x_t *dev, uint16_t *raw_code, uint16_t *flags) {
+    uint32_t rx_word = 0;
+    int err = ads868x_transfer_frame(dev, 0x00000000U, &rx_word);
+    if (err != 0) {
+        return err;
+    }
+
+    if (raw_code) {
+        *raw_code = (uint16_t)((rx_word >> 16) & 0xFFFFU);
+    }
+    if (flags) {
+        *flags = (uint16_t)(rx_word & 0xFFFFU);
+    }
+    return 0;
+}
+
+float ads868x_code_to_volts(const ads868x_t *dev, uint16_t raw_code) {
+    float pfs = 0.0f;
+    float nfs = 0.0f;
+
+    switch (dev->current_range) {
+        case ADS868X_RANGE_BIPOLAR_3_VREF:     pfs =  3.0f   * dev->vref; nfs = -pfs; break;
+        case ADS868X_RANGE_BIPOLAR_2_5_VREF:   pfs =  2.5f   * dev->vref; nfs = -pfs; break;
+        case ADS868X_RANGE_BIPOLAR_1_5_VREF:   pfs =  1.5f   * dev->vref; nfs = -pfs; break;
+        case ADS868X_RANGE_BIPOLAR_1_25_VREF:  pfs =  1.25f  * dev->vref; nfs = -pfs; break;
+        case ADS868X_RANGE_BIPOLAR_0_625_VREF: pfs =  0.625f * dev->vref; nfs = -pfs; break;
+        case ADS868X_RANGE_UNIPOLAR_3_VREF:    pfs =  3.0f   * dev->vref; nfs = 0.0f; break;
+        case ADS868X_RANGE_UNIPOLAR_2_5_VREF:  pfs =  2.5f   * dev->vref; nfs = 0.0f; break;
+        case ADS868X_RANGE_UNIPOLAR_1_5_VREF:  pfs =  1.5f   * dev->vref; nfs = 0.0f; break;
+        case ADS868X_RANGE_UNIPOLAR_1_25_VREF: pfs =  1.25f  * dev->vref; nfs = 0.0f; break;
+        default: return 0.0f;
+    }
+
+    float fsr = pfs - nfs;
+    return nfs + ((float)raw_code / 65536.0f) * fsr;
+}
+
+==> ./src/main.cpp <==
+#include <cstdint>
+#include "freestanding_mem.hpp"
+#include "gpio.hpp"
+#include "interrupts.hpp"
+#include "scpi.hpp"
+#include "spi.hpp"
+#include "timer.hpp"
+#include "uart.hpp"
+
+using esp32::hal::Gpio;
+using esp32::hal::InterruptController;
+using esp32::hal::PinInterrupt;
+using esp32::hal::PinMode;
+using esp32::hal::ScpiParser;
+using esp32::hal::SpiMode;
+using esp32::hal::Timer0_0;
+using esp32::hal::Timer0_1;
+using esp32::hal::TimerMode;
+using esp32::hal::Uart0;
+using esp32::hal::VspiDefault;
+
+namespace {
+
+constexpr uintptr_t TIMG0_WDTCONFIG0     = 0x3FF5F048;
+constexpr uintptr_t TIMG0_WDTWPROTECT    = 0x3FF5F064;
+constexpr uintptr_t RTC_CNTL_WDTCONFIG0  = 0x3FF4808C;
+constexpr uintptr_t RTC_CNTL_WDTWPROTECT = 0x3FF480A4;
+constexpr uint32_t  WDT_WRITE_KEY        = 0x50D83AA1;
+
+// Boxcar instrument configuration & runtime state (shared with ISRs)
+// Timer0_1 runs at 20 MHz -> 1 tick = 50 ns
+constexpr uint32_t NS_PER_TICK           = 50U;
+
+volatile uint32_t g_trig_delay_ns        = 1000U;	// Default 1.0 us trigger delay
+volatile uint32_t g_gate_width_ns        = 5000U;	// Default 5.0 us integration gate
+volatile uint32_t g_avg_count            = 64U;		// Default 64 shots per average
+volatile bool     g_ext_trig_enabled     = false;	// External trigger armed on GPIO 4
+volatile bool     g_gate_in_delay_phase  = false;
+volatile uint32_t g_shots_captured       = 0U;
+
+void disable_watchdogs()
+{
+	*reinterpret_cast<volatile uint32_t*>(TIMG0_WDTWPROTECT) = WDT_WRITE_KEY;
+	*reinterpret_cast<volatile uint32_t*>(TIMG0_WDTCONFIG0)  = 0;
+
+	*reinterpret_cast<volatile uint32_t*>(RTC_CNTL_WDTWPROTECT) = WDT_WRITE_KEY;
+	*reinterpret_cast<volatile uint32_t*>(RTC_CNTL_WDTCONFIG0)  = 0;
+}
+
+// Forward declaration so SCPI handlers can write responses
+extern ScpiParser g_scpi;
+
+// Hardware Boxcar Sequence (using fast ISR-safe rearm_alarm):
+// Trigger -> Delay (Timer0_1) -> Open Gate (GPIO 2 HIGH) -> Gate Width (Timer0_1) -> Close Gate (GPIO 2 LOW)
+void on_boxcar_timer_isr()
+{
+	if (g_gate_in_delay_phase)
+	{
+		// Delay elapsed: open integration gate on GPIO 2 and schedule gate width
+		g_gate_in_delay_phase = false;
+		uint32_t width_ticks = g_gate_width_ns / NS_PER_TICK;
+		if (width_ticks < 2U)
+		{
+			width_ticks = 2U;
+		}
+
+		Gpio<2>::set_high();
+		Timer0_1::rearm_alarm(width_ticks);
+	}
+	else
+	{
+		// Gate width elapsed: close integration gate (future: trigger SPI ADC readout here)
+		Gpio<2>::set_low();
+		Timer0_1::stop();
+		g_shots_captured = g_shots_captured + 1U;
+	}
+}
+
+void trigger_boxcar_shot()
+{
+	uint32_t delay_ticks = g_trig_delay_ns / NS_PER_TICK;
+	if (delay_ticks >= 2U)
+	{
+		g_gate_in_delay_phase = true;
+		Timer0_1::rearm_alarm(delay_ticks);
+	}
+	else
+	{
+		// Zero delay: open gate immediately
+		g_gate_in_delay_phase = false;
+		uint32_t width_ticks = g_gate_width_ns / NS_PER_TICK;
+		if (width_ticks < 2U)
+		{
+			width_ticks = 2U;
+		}
+		Gpio<2>::set_high();
+		Timer0_1::rearm_alarm(width_ticks);
+	}
+}
+
+void on_external_trigger_isr()
+{
+	if (g_ext_trig_enabled)
+	{
+		trigger_boxcar_shot();
+	}
+}
+
+// --- SCPI Command Handlers ---
+
+bool cmd_idn_q(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	g_scpi.begin_response();
+	Uart0::write("UltrafastLab,ESP32-BoxcarHAL,SN0001,1.0.0");
+	return true;
+}
+
+bool cmd_rst(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	Timer0_1::stop();
+	Gpio<2>::set_low();
+	g_ext_trig_enabled = false;
+	g_trig_delay_ns    = 1000U;
+	g_gate_width_ns    = 5000U;
+	g_avg_count        = 64U;
+	g_shots_captured   = 0U;
+	return true;
+}
+
+bool cmd_opc_q(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	g_scpi.begin_response();
+	Uart0::write("1");
+	return true;
+}
+
+// :TRIG:DEL <us> (accepts decimals like 2.5 -> 2500 ns, quantized to 50 ns)
+bool cmd_trig_del(const char* arg)
+{
+	uint32_t ns = 0;
+	if (!ScpiParser::parse_scaled_u32(arg, 1000U, ns))
+	{
+		g_scpi.push_error(-104, "Data type error");
+		return true;
+	}
+	g_trig_delay_ns = (ns / NS_PER_TICK) * NS_PER_TICK;
+	return true;
+}
+
+bool cmd_trig_del_q(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	g_scpi.begin_response();
+	Uart0::write_u32(g_trig_delay_ns);
+	return true;
+}
+
+// :GATE:WID <us> (accepts decimals like 10.5 -> 10500 ns, minimum 100 ns)
+bool cmd_gate_wid(const char* arg)
+{
+	uint32_t ns = 0;
+	if (!ScpiParser::parse_scaled_u32(arg, 1000U, ns))
+	{
+		g_scpi.push_error(-104, "Data type error");
+		return true;
+	}
+	if (ns < 100U)
+	{
+		g_scpi.push_error(-222, "Data out of range");
+		return true;
+	}
+	g_gate_width_ns = (ns / NS_PER_TICK) * NS_PER_TICK;
+	return true;
+}
+
+bool cmd_gate_wid_q(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	g_scpi.begin_response();
+	Uart0::write_u32(g_gate_width_ns);
+	return true;
+}
+
+// :ACQ:AVG <count>
+bool cmd_acq_avg(const char* arg)
+{
+	uint32_t count = 0;
+	if (!ScpiParser::parse_u32(arg, count) || count == 0 || count > 65536U)
+	{
+		g_scpi.push_error(-222, "Data out of range");
+		return true;
+	}
+	g_avg_count = count;
+	return true;
+}
+
+bool cmd_acq_avg_q(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	g_scpi.begin_response();
+	Uart0::write_u32(g_avg_count);
+	return true;
+}
+
+// :INIT (Arm external trigger on GPIO 4)
+bool cmd_init(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	g_shots_captured   = 0U;
+	g_ext_trig_enabled = true;
+	return true;
+}
+
+// :ABOR (Disarm external trigger & close gate)
+bool cmd_abor(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	g_ext_trig_enabled = false;
+	Timer0_1::stop();
+	Gpio<2>::set_low();
+	return true;
+}
+
+// :TRIG (Software-trigger one boxcar gate shot immediately)
+bool cmd_trig(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	trigger_boxcar_shot();
+	return true;
+}
+
+// :ACQ:COUN? (Query total captured boxcar shots)
+bool cmd_acq_coun_q(const char* arg)
+{
+	if (arg != nullptr)
+	{
+		g_scpi.push_error(-108, "Parameter not allowed");
+		return true;
+	}
+	g_scpi.begin_response();
+	Uart0::write_u32(g_shots_captured);
+	return true;
+}
+
+constexpr ScpiParser::CommandEntry kScpiCommands[] = {
+	{"*IDN?",      &cmd_idn_q},
+	{"*RST",       &cmd_rst},
+	{"*OPC?",      &cmd_opc_q},
+	{":TRIG:DEL",  &cmd_trig_del},
+	{":TRIG:DEL?", &cmd_trig_del_q},
+	{":GATE:WID",  &cmd_gate_wid},
+	{":GATE:WID?", &cmd_gate_wid_q},
+	{":ACQ:AVG",   &cmd_acq_avg},
+	{":ACQ:AVG?",  &cmd_acq_avg_q},
+	{":ACQ:COUN?", &cmd_acq_coun_q},
+	{":INIT",      &cmd_init},
+	{":ABOR",      &cmd_abor},
+	{":TRIG",      &cmd_trig}
+};
+
+ScpiParser g_scpi(kScpiCommands, sizeof(kScpiCommands) / sizeof(kScpiCommands[0]));
+
+} // namespace
+
+extern "C" [[noreturn]] void main_loop()
+{
+	disable_watchdogs();
+
+	Uart0::init<115200>();
+	InterruptController::init();
+
+	// Timer0_0: 1 MHz monotonic system clock
+	Timer0_0::init<40, TimerMode::Periodic>();
+	Timer0_0::start();
+
+	// Timer0_1: 20 MHz (50 ns/tick) boxcar delay + gate generator
+	// Bind ISR once at startup so subsequent triggers use fast rearm_alarm()
+	Timer0_1::init<2, TimerMode::OneShot>();
+	Timer0_1::attach_alarm(1000, &on_boxcar_timer_isr);
+	Timer0_1::stop();
+
+	// Gate output on GPIO 2, external laser trigger input on GPIO 4 (rising edge)
+	Gpio<2>::init<PinMode::Output>();
+	Gpio<2>::set_low();
+
+	Gpio<4>::init<PinMode::InputPullDown>();
+	Gpio<4>::attach_interrupt<PinInterrupt::RisingEdge>(&on_external_trigger_isr);
+
+	// Note: Clean SCPI instruments do NOT print unsolicited banners or prompts
+	// that could confuse PyVISA / serial parsers—wait directly for commands.
+	char line[128];
+	while (true)
+	{
+		Uart0::read_line(line, sizeof(line));
+		if (line[0] != '\0')
+		{
+			g_scpi.process_line(line);
+		}
+	}
+}
+
+extern "C" [[noreturn]] void app_main()
+{
+	asm volatile(
+		"movi a1, 0x3FFE0000\n"
+		"movi a2, _bss_start\n"
+		"movi a3, _bss_end\n"
+		"movi a4, 0\n"
+		"1:\n"
+		"bgeu a2, a3, 2f\n"
+		"s32i a4, a2, 0\n"
+		"addi a2, a2, 4\n"
+		"j 1b\n"
+		"2:\n"
+		"call0 main_loop\n"
+	);
+	__builtin_unreachable();
+}
+
+==> ./CMakeLists.txt <==
+cmake_minimum_required(VERSION 3.16)
+
+# Must be set before project()
+set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_SOURCE_DIR}/esp32-toolchain.cmake")
+
+project(esp32_baremetal CXX ASM)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Configurable serial port and target chip (ESP32-DevKitC uses classic esp32)
+set(ESP_PORT "/dev/ttyUSB0" CACHE STRING "Serial port for flashing")
+set(ESP_CHIP "esp32" CACHE STRING "Target ESP32 chip")
+
+# Locate esptool and the Xtensa ESP32 dynamic configuration library
+find_program(ESPTOOL_EXECUTABLE NAMES esptool esptool.py REQUIRED)
+file(GLOB_RECURSE XTENSA_DYNCONFIG "$ENV{HOME}/.espressif/xtensa-esp-elf/**/xtensa_esp32.so")
+list(GET XTENSA_DYNCONFIG 0 XTENSA_DYNCONFIG_PATH)
+
+if(NOT XTENSA_DYNCONFIG_PATH)
+    message(FATAL_ERROR "Could not find xtensa_esp32.so inside $ENV{HOME}/.espressif/xtensa-esp-elf")
+endif()
+
+# Define the firmware executable (.elf)
+add_executable(${PROJECT_NAME}.elf
+    src/main.cpp
+)
+
+# Driver header directory (mmio.hpp, gpio.hpp, uart.hpp, interrupts.hpp)
+target_include_directories(${PROJECT_NAME}.elf PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+# Bare-metal compiler flags for classic ESP32 (Xtensa LX6, call0 ABI)
+target_compile_options(${PROJECT_NAME}.elf PRIVATE
+    -mdynconfig=${XTENSA_DYNCONFIG_PATH}
+    -mabi=call0
+    -mlongcalls
+    -O2
+    -Wall
+    -Wextra
+    -ffreestanding
+    -fno-exceptions
+    -fno-rtti
+    -fno-threadsafe-statics
+)
+
+# Linker flags pointing to your custom linker script
+target_link_options(${PROJECT_NAME}.elf PRIVATE
+    -mdynconfig=${XTENSA_DYNCONFIG_PATH}
+    -mabi=call0
+    -nostdlib
+    -T${CMAKE_CURRENT_SOURCE_DIR}/linker.ld
+    -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.map
+)
+
+# Automatically generate bootable DIO image after building firmware.elf
+add_custom_command(TARGET ${PROJECT_NAME}.elf POST_BUILD
+    COMMAND ${ESPTOOL_EXECUTABLE} --chip ${ESP_CHIP} elf2image
+            --flash-mode dio
+            --flash-freq 40m
+            $<TARGET_FILE:${PROJECT_NAME}.elf>
+            -o ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.bin
+    COMMAND ${CMAKE_SIZE} $<TARGET_FILE:${PROJECT_NAME}.elf>
+    COMMENT "Generating bootable ESP32 binary image (DIO)..."
+)
+
+# Add a 'flash' target (run with: cmake --build build --target flash)
+add_custom_target(flash
+    COMMAND ${ESPTOOL_EXECUTABLE} --chip ${ESP_CHIP} --port ${ESP_PORT}
+            write-flash 0x1000 ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.bin
+    DEPENDS ${PROJECT_NAME}.elf
+    COMMENT "Flashing ${PROJECT_NAME}.bin to ${ESP_PORT}..."
+)

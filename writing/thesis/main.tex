@@ -7,9 +7,65 @@
 \usepackage{geometry}
 \usepackage{color}
 
+\usepackage{wrapfig}
+
+% --- Tikz ---
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
+\usetikzlibrary{calc}
+\usepackage{xcolor}
+
+% Define custom color for the Drude box
+\definecolor{amber}{rgb}{1.0, 0.75, 0.0}
+
+\definecolor{conductionblue}{RGB}{220, 235, 252}
+\definecolor{valencegreen}{RGB}{225, 245, 225}
+\definecolor{electronred}{RGB}{215, 48, 39}
+\definecolor{holeblue}{RGB}{44, 123, 182}
+
+\definecolor{groundstate}{RGB}{44, 123, 182}
+\definecolor{excitedstate}{RGB}{215, 48, 39}
+\definecolor{photonred}{RGB}{230, 57, 70}
+\definecolor{photonblue}{RGB}{29, 53, 87}
+
+\definecolor{signalred}{RGB}{215, 48, 39}
+\definecolor{gateblue}{RGB}{44, 123, 182}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, decorations.pathmorphing, matrix}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+
+\definecolor{panelbg}{RGB}{245, 247, 250}
+\definecolor{panelborder}{RGB}{200, 210, 220}
+\definecolor{carrierred}{RGB}{220, 50, 32}
+\definecolor{latticeblue}{RGB}{0, 114, 178}
+\definecolor{laserorange}{RGB}{230, 120, 20}
+\usetikzlibrary{shapes.geometric, arrows.meta, decorations.markings, calc, fit}
+% Required TikZ libraries:
+\usetikzlibrary{decorations.pathmorphing, decorations, positioning, arrows.meta, circuits.ee.IEC}
+
+% Define arrow decoration for beam paths
+\tikzset{
+  beam arrow/.style={
+    postaction={
+      decorate,
+      decoration={
+        markings,
+        mark=at position 0.55 with {\arrow[red, thick]{Stealth[length=2.5mm]}}
+      }
+    }
+  },
+  beam arrow orange/.style={
+    postaction={
+      decorate,
+      decoration={
+        markings,
+        mark=at position 0.55 with {\arrow[orange!90!black, thick]{Stealth[length=2.5mm]}}
+      }
+    }
+  }
+}
+
 \begin{document}
 
 \chapter{Two Temperature Model}
@@ -20,5 +76,8 @@
 
 \chapter{Experimental methods}
 \input{chapters/experimentalMethods.tex}
+
+\chapter{Hot Carriers}
+\input{chapters/hotCarrier.tex}
 
 \end{document}

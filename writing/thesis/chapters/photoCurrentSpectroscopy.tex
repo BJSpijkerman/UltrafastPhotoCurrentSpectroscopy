@@ -1,10 +1,18 @@
-Photocurrent spectroscopy is a rather unconventional type of ultrafast pump-probe spectroscopy technique where instead of analyzing a probe beam containing information about a system one gathers information by analyzing a photocurrent. This photocurrent is either fully realized by laser excitation (photo-current spectroscopy), or an externally applied gating current is altered by modifying the materials conductivity by laser excitation (Photo-conductivity spectroscopy). There are many different variations of this technique, which has existed since the $1982$, but only became popular around $2012$ due to ..... The version we use is a far-field implementation of photocurrent cross-correlation spectroscopy.\\
+Photocurrent spectroscopy is a rather unconventional type of ultrafast pump-probe spectroscopy technique where instead of analyzing a probe beam containing information about a system one gathers information by analyzing photogenerated currents. This photocurrent is either fully realized by laser excitation (photo-current spectroscopy), or an externally applied current produced by gating the sample is altered by conductivity changes due to laser excitation (Photo-conductivity spectroscopy). There are many different variations of this technique, which has existed since the $1982$ \textbf{PAPER} , but only became popular around $2012$ due to \textbf{WHY DID IT BECOME POPULAR, REF} The version we use is a far-field implementation of photocurrent cross-correlation spectroscopy.\\
 \newline
-In photocurrent cross-correlation spectroscopy one uses two closely spaced light pulses to successively excite a sample. The second pulse sees a different system than the first, which introduced a non-linear effect. This can be understood by investigating the simple example o f heating in an ideal electon gass. The first pulse sees the system as it is in the ground state and deposits thermal energy $E$ by absorption, raising the temperature by $\Delta T = C_{\text{e}}(T_{\text{e}})E$. The second pulse deposits the same amount of energy, but lifts the temperature of the electron gas by a lesser amount due to the temperature dependence of the electronic heat capacity $C_{\text{e}}(T_{\text{e}})\approx\gamma T_{\text{e}}$ at low temperatures. This is shown graphically in Fig~{fig:non-linearEffect}
+In this technique two closely spaced light pulses are used to successively excite a sample. The lases pulse arriving second sees a different system than the first laser pulse, which introduces a non-linear effect. This can be understood by investigating the simple example of heating in an ideal electon gass. The first pulse sees the system as it is in the ground state and deposits thermal energy $E$ by absorption, raising the temperature by $\Delta T = C_{\text{e}}(T_{\text{e}})E$. The second pulse deposits the same amount of energy, but lifts the temperature of the electron gas by a lesser amount due to the temperature dependence of the electronic heat capacity $C_{\text{e}}(T_{\text{e}})\approx\gamma T_{\text{e}}$ at low temperatures. This is shown graphically in Fig~{fig:non-linearEffect}
 \begin{figure}[!h]
   \centering
-%  \includegraphics[width=0.5\textwidth]{}
+  \includegraphics[width=0.5\textwidth]{img/TempResponseTielrooij.png}
   \caption{}
   \label{fig:non-linearEffect}
-\end{figure}
-
+\end{figure}\\
+Changes to the materials conductivity can then be written as,
+\begin{equation}
+  \Delta\sigma = \Delta N\Delta\mu = \Delta N_1\Delta\mu_1 + \Delta N_2\Delta\mu_2 + C,
+\end{equation}
+where $\Delta\sigma$ is the change in conductivity, $\Delta N,\;\Delta N_1,\;\text{and}\;\Delta N_2$ are the total, pulse $1$ induced and pulse $2$ induced changes to carrier population, $\Delta\mu,\;\Delta\mu_1\;\text{and}\;\Delta\mu_2$ are the total, pulse $1$ induced and pulse $2$ induced changes to carrier mobility and $C$ is an unknown term carrying the materials non-linear response due to it not having reached the ground state between the arrival of pulses $1$ and $2$. Due to the system moving back towards the ground state after excitation and both excitation being roughly identical in spectrum, intensity and pulse duration, the nonlinear term should be symetric around zero delay between the pulses and decay towards zero with increasing delay times. The nonlinear term is therefore expected to be of the form,
+\begin{equation}
+  C(\tau)\propto A\exp\left\{-k\left|\tau\right|\right\},
+\end{equation}
+where $\tau$ is the delay time, $A$ is some function encoding the strength of the material response and its finer structure and $k$ its lifetime.  

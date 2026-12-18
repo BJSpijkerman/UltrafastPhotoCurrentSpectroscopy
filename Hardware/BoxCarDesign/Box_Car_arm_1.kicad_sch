@@ -3715,7 +3715,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_CSP:LFCSP-8-1EP_3x3mm_P0.5mm_EP1.45x1.74mm"
+		(property "Footprint" "Package_SO:MSOP-8_3x3mm_P0.65mm"
 			(at 111.76 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -3939,7 +3939,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-16-1EP_4x4mm_P0.65mm_EP2.7x2.7mm"
+		(property "Footprint" "Package_SO:TSSOP-16_4.4x5mm_P0.65mm"
 			(at 224.79 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5781,7 +5781,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "OPA855xDSG"
+		(property "Value" "OPA855QDSGRQ1"
 			(at 71.12 106.426 0)
 			(show_name no)
 			(do_not_autoplace no)

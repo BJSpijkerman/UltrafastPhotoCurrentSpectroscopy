@@ -1,0 +1,13 @@
+Designator,Val,Package,Mid X,Mid Y,Rotation,Layer
+J5,Conn_01x01_Pin,Untitled,129.0,-89.0,-90.0,top
+J6,Conn_01x01_Pin,Untitled,134.5,-96.0,0.0,top
+J7,Conn_01x01_Pin,Untitled,134.5,-104.75,0.0,top
+J8,Conn_01x01_Pin,Untitled,129.0,-111.5,-90.0,top
+REF**,SMA_Amphenol_132289_EdgeMount,SMA_Amphenol_132289_EdgeMount,169.0,-148.0,0.0,top
+REF**,SMA_Amphenol_132289_EdgeMount,SMA_Amphenol_132289_EdgeMount,170.6375,-111.0,0.0,top
+REF**,SMA_Amphenol_132289_EdgeMount,SMA_Amphenol_132289_EdgeMount,169.0,-52.0,0.0,top
+REF**,SMA_Amphenol_132289_EdgeMount,SMA_Amphenol_132289_EdgeMount,170.6375,-87.5,0.0,top
+REF**,SMA_Amphenol_132289_EdgeMount,SMA_Amphenol_132289_EdgeMount,121.0,-148.0,0.0,top
+REF**,SMA_Amphenol_132289_EdgeMount,SMA_Amphenol_132289_EdgeMount,170.6375,-134.5,0.0,top
+REF**,SMA_Amphenol_132289_EdgeMount,SMA_Amphenol_132289_EdgeMount,121.0,-52.0,0.0,top
+REF**,SMA_Amphenol_132289_EdgeMount,SMA_Amphenol_132289_EdgeMount,170.6375,-65.0,0.0,top

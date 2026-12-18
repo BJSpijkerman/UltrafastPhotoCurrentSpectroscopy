@@ -226,6 +226,20 @@ public:
 		}
 	}
 
+	static void write_i32(int32_t value)
+	{
+		if (value < 0)
+		{
+			putc('-');
+			uint32_t mag = static_cast<uint32_t>(-(value + 1)) + 1U;
+			write_u32(mag);
+		}
+		else
+		{
+			write_u32(static_cast<uint32_t>(value));
+		}
+	}
+
 	static void write_hex(uint32_t value)
 	{
 		static constexpr char hex_digits[] = "0123456789ABCDEF";
@@ -252,7 +266,7 @@ public:
 			{
 				if (echo)
 				{
-					write("\n");
+					write("\r\n");
 				}
 				break;
 			}

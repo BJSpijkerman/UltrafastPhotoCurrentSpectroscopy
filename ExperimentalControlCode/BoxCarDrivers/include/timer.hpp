@@ -207,6 +207,22 @@ public:
 		detail::mmio_set_bits(config_reg, detail::Tx_ALARM_EN);
 	}
 
+	// Fast ISR-safe alarm update (assumes attach_alarm was already called once at init)
+	static void rearm_alarm(uint64_t alarm_ticks)
+	{
+		detail::mmio_clear_bits(config_reg, detail::Tx_ALARM_EN | detail::Tx_EN);
+		detail::mmio_write(int_clr_reg, int_bit);
+
+		detail::mmio_write(loadlo_reg, 0);
+		detail::mmio_write(loadhi_reg, 0);
+		detail::mmio_write(load_reg, 1);
+
+		detail::mmio_write(alarmlo_reg, static_cast<uint32_t>(alarm_ticks & 0xFFFFFFFFULL));
+		detail::mmio_write(alarmhi_reg, static_cast<uint32_t>(alarm_ticks >> 32));
+
+		detail::mmio_set_bits(config_reg, detail::Tx_ALARM_EN | detail::Tx_EN);
+	}
+
 	static void detach_alarm()
 	{
 		detail::mmio_clear_bits(config_reg, detail::Tx_ALARM_EN);

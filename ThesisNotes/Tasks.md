@@ -1,16 +1,16 @@
 
 ## Experimental control
 
-|                         | Task                               | Description                                                                                                                                                                                                                                      |
-| ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| <input type="checkbox"> | Construct GlazAPI                  | Construct a Python wrapper around the Glaz C API in preparation for new student coming in November.                                                                                                                                              |
-| <input type="checkbox"> | [[LineScan_II.py]] class           | Write a high-level class to control the Glaz Linescan V2 camera.                                                                                                                                                                                 |
-| <input type="checkbox"> | Develop high level control classes | LineScan_II, GLAZ_PD                                                                                                                                                                                                                             |
-| <input type="checkbox"> | Create GUI apps                    | For ultimate accessibility three GUI application should be created to use the DeviceFactory to create one specific device and control it graphically, graph and store obtained data. This should be done for: LineScan_II, GLAZ_PD and The Stage |
-| <input type="checkbox"> | Documentation                      | Of course all documentation needs to be either updated or added "hdf5Helper.py", "PCspectroscopy.py", "ExperimentUI.py", "LockInUI.py", "StageUI.py"                                                                                             |
-| <input type="checkbox"> | Box car device                     | A driver and high level class need to be contructed in the LabControl package, also the relevant firmware needs to be created.                                                                                                                   |
-|                         | Device Driver updates              | Add loggers to the device drivers.                                                                                                                                                                                                               |
-|                         | Experiment UI update               | add text bases progress feedback (i/ N) steps (j/ M) cycles and automatic file and directory generation from time and measurement name                                                                                                           |
+|                         | Task                               | Description                                                                                                                                                                                                                        |
+| ----------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <input type="checkbox"> | Construct GlazAPI                  | Construct a Python wrapper around the Glaz C API in preparation for new student coming in November.                                                                                                                                |
+| <input type="checkbox"> | [[LineScan_II.py]] class           | Write a high-level class to control the Glaz Linescan V2 camera. and GLAZ_PD                                                                                                                                                       |
+| <input type="checkbox"> | Develop high level control classes | LineScan_II, GLAZ_PD                                                                                                                                                                                                               |
+| <input type="checkbox"> | Create GUI apps                    | For ultimate accessibility three GUI application should be created to use the DeviceFactory to create one specific device and control it graphically, graph and store obtained data. This should be done for: LineScan_II, GLAZ_PD |
+| <input type="checkbox"> | Box car device                     | A driver and high level class need to be contructed in the LabControl package, also the relevant firmware needs to be created.                                                                                                     |
+|                         | Device Driver updates              | Add loggers to the device drivers.                                                                                                                                                                                                 |
+|                         | Experiment UI update               | add text bases progress feedback (i/ N) steps (j/ M) cycles and automatic file and directory generation from time and measurement name                                                                                             |
+|                         | Refactoring                        | Refactor the code using interface pattern abstractions for a cleaner and more consistent interface (Add device loggers!)                                                                                                           |
 
 ## Simulation
 
@@ -30,15 +30,64 @@
 | <input type="checkbox"> | Papers summaries    | I should also add more paper summaries for Gold and Silicon to link to in the simulation notes          |
 | <input type="checkbox"> | Ionnis's excersice  | Transfer Ioannis's excersice on transmission/ reflection on the sample and substrate.                   |
 |                         | Writing thesis      | Start writing parts of the thesis. Mainly experimental setup, Two temperature modeling and theory.      |
-# Electrical detection
-
-| Completion              | Task                 | Description                                                    |
-| ----------------------- | -------------------- | -------------------------------------------------------------- |
-| <input type="checkbox"> | Design PCB           | The PCB of the box car averager needs to be designed.          |
-
 
 # Stage issues
 
 | Task          | Description                                          |
 | ------------- | ---------------------------------------------------- |
 | Finish design | Send design to Peter vd Belt to manufacture the part |
+
+# OPTP analysis
+
+| Task          | Description                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| Analysis code | Understand and better improve analysis code (add cli interface with arguments for chopper phase) |
+
+
+# List of not implemented commands for the SR830
+- RSLP          --> Does the RSLP? give back the whole as a string or should I use RSLP? {i}
+
+
+
+
+
+
+
+- DDEF
+- FPOP
+- OEXP
+- AOFF **
+- OAUX
+- AUXV
+
+- OUTX
+- OVRM
+- KCLK
+- ALRM
+- SSET
+- RSET
+
+- SRAT
+- SEND
+- TRIG
+- TSTR
+- STRT
+- PAUS
+- REST
+
+- OUTR
+- OAUX
+- SPTS
+- TRCA
+- TRCB
+- TRCL
+- FAST
+- STRD
+
+- \*RST
+- LOCL
+- OVRM
+- TRIG
+- \*CLS
+- \*PSC
+- 

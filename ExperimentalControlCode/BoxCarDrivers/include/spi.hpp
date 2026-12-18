@@ -95,7 +95,7 @@ constexpr uint32_t SPI_APB_CLK_HZ   = 40'000'000U;
 
 } // namespace detail
 
-template <SpiBus Bus, uint8_t SclkPin, uint8_t MosiPin, uint8_t MisoPin, uint8_t CsPin>
+template <SpiBus Bus, uint8_t SclkPin, uint8_t MosiPin, uint8_t MisoPin, uint8_t CsPin, uint8_t UseHwCs = true>
 class SpiMaster
 {
 	static_assert(Bus == SpiBus::Spi2 || Bus == SpiBus::Spi3,
@@ -136,21 +136,25 @@ public:
 		static_assert(ClockHz > 0 && ClockHz <= detail::SPI_APB_CLK_HZ,
 				"SPI clock must be between 1 Hz and 40 MHz.");
 
-		// 1. Enable SPI2/SPI3 peripheral clock and release reset in DPORT
+// 1. Enable SPI2/SPI3 peripheral clock and release reset in DPORT
 		detail::mmio_set_bits(detail::DPORT_PERIP_CLK_EN_REG, clk_en_bit);
 		detail::mmio_clear_bits(detail::DPORT_PERIP_RST_EN_REG, clk_en_bit);
 
 		// 2. Configure GPIO pins and attach to SPI signals via GPIO Matrix
 		Gpio<SclkPin>::template init<PinMode::Output>();
 		Gpio<MosiPin>::template init<PinMode::Output>();
-		Gpio<CsPin>::template init<PinMode::Output>();
 		Gpio<MisoPin>::template init<PinMode::Input>();
 
 		detail::mmio_write(detail::GPIO_FUNC0_OUT_SEL_CFG_REG + (4U * SclkPin), clk_out_idx);
 		detail::mmio_write(detail::GPIO_FUNC0_OUT_SEL_CFG_REG + (4U * MosiPin), mosi_out_idx);
-		detail::mmio_write(detail::GPIO_FUNC0_OUT_SEL_CFG_REG + (4U * CsPin),   cs0_out_idx);
 		detail::mmio_write(detail::GPIO_FUNC0_IN_SEL_CFG_REG  + (4U * miso_in_idx),
 				detail::GPIO_SIG_IN_SEL_BIT | (MisoPin & 0x3FU));
+
+		if constexpr (UseHwCs)
+		{
+			Gpio<CsPin>::template init<PinMode::Output>();
+			detail::mmio_write(detail::GPIO_FUNC0_OUT_SEL_CFG_REG + (4U * CsPin), cs0_out_idx);
+		}
 
 		// 3. Configure Master mode, MSB-first bit order, and clean control registers
 		detail::mmio_write(slave_reg, 0);	// Master mode (bit 30 = 0)

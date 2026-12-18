@@ -4,11 +4,52 @@ Discarded input sections
  .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x18 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x18 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x18 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x18 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x18 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x20 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x20 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x14 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x14 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .group         0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .group         0x00000000       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
@@ -33,96 +74,365 @@ LOAD CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  *fill*         0x400803c3        0xd 
                 0x400803d0                        _vectors_end = .
 
-.text           0x400803d0     0x2bb0
+.text           0x400803d0     0x354c
                 0x400803d0                        _text_start = .
  *(.literal .literal.*)
- .literal       0x400803d0      0x254 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                0x2fc (size before relaxing)
- .literal._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
-                0x40080624        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                  0xc (size before relaxing)
+ .literal       0x400803d0       0xd0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0xf4 (size before relaxing)
  .literal._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
-                0x40080624        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400804a0        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
                                   0xc (size before relaxing)
  .literal._ZN5esp323hal6detail17gpio_dispatch_isrEv
-                0x40080624        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400804a8       0x14 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .literal._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14on_trigger_isrEv
+                0x400804bc       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x3c (size before relaxing)
+ .literal._ZN3app4scpi6detail8cmd_aborEPKc
+                0x400804ec        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x1c (size before relaxing)
+ .literal._ZN3app4scpi6detail11cmd_acq_avgEPKc
+                0x400804f4        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
                                  0x14 (size before relaxing)
+ .literal._ZN3app4scpi6detail8cmd_initEPKc
+                0x40080500       0x14 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x30 (size before relaxing)
+ .literal._ZN3app4scpi6detail8cmd_trigEPKc
+                0x40080514        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x44 (size before relaxing)
+ .literal._ZN3app4scpi6detail12cmd_trig_delEPKc
+                0x40080514        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x14 (size before relaxing)
+ .literal._ZN3app4scpi6detail12cmd_gate_widEPKc
+                0x40080518        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x18 (size before relaxing)
+ .literal._ZN3app4scpi6detail9cmd_idn_qEPKc
+                0x40080518        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x18 (size before relaxing)
+ .literal._ZN3app4scpi6detail9cmd_opc_qEPKc
+                0x4008051c        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x20 (size before relaxing)
+ .literal._ZN3app4scpi6detail14cmd_gate_wid_qEPKc
+                0x40080524        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x1c (size before relaxing)
+ .literal._ZN3app4scpi6detail13cmd_acq_avg_qEPKc
+                0x4008052c        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x1c (size before relaxing)
+ .literal._ZN3app4scpi6detail14cmd_acq_coun_qEPKc
+                0x4008052c        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x1c (size before relaxing)
+ .literal._ZN3app4scpi6detail14cmd_trig_del_qEPKc
+                0x4008052c        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x1c (size before relaxing)
+ .literal._ZN3app4scpi6detail14cmd_fetc_raw_qEPKc
+                0x4008052c        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x24 (size before relaxing)
+ .literal._ZN3app4scpi6detail10cmd_fetc_qEPKc
+                0x4008052c       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x44 (size before relaxing)
  .literal.xtensa_level1_dispatch
-                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                  0x4 (size before relaxing)
+                0x4008053c        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .literal._ZN5esp323hal10ScpiParser14execute_singleEPc
+                0x40080540       0x1c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x44 (size before relaxing)
+ .literal._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE4initILm10000000ELNS0_7SpiModeE0EEEvv
+                0x4008055c       0x68 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x74 (size before relaxing)
+ .literal._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE4initILNS0_12PinInterruptE1ELNS0_7PinModeE2EEEvv
+                0x400805c4       0x50 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0xa0 (size before relaxing)
+ .literal._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE10transfer32Em
+                0x40080614       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x14 (size before relaxing)
+ .literal._ZN3app4scpi6detail7cmd_rstEPKc
+                0x40080624        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x54 (size before relaxing)
+ .literal._ZN3app4scpi6detail14cmd_meas_ch2_qEPKc
+                0x40080624        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x54 (size before relaxing)
+ .literal._ZN3app4scpi6detail14cmd_meas_ch1_qEPKc
+                0x4008062c        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x50 (size before relaxing)
+ .literal._ZN3app4scpi6detail17cmd_sens_ch1_rangEPKc
+                0x40080630       0x24 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x50 (size before relaxing)
+ .literal._ZN3app4scpi6detail17cmd_sens_ch2_rangEPKc
+                0x40080654        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x54 (size before relaxing)
+ .literal._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE12on_timer_isrEv
+                0x40080658        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x74 (size before relaxing)
  .literal.memcpy
-                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080658        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .literal.memset
-                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080658        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .literal.memmove
-                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080658        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .literal.memcmp
-                0x40080630        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080658        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .literal._ZN5esp323hal10ScpiParser12match_headerEPKcS3_
+                0x40080658        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  *(.text .text.*)
- .text          0x40080630     0x2770 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                               0x2774 (size before relaxing)
-                0x40081c14                main_loop
-                0x40082d88                app_main
- .text._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
-                0x40082da0       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082da0                _ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
+ .text          0x40080658      0x59c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x5af (size before relaxing)
+                0x400806b0                app_main
+                0x400806c8                main_loop
+ *fill*         0x40080bf4        0x0 
  .text._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
-                0x40082dcc       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082dcc                _ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
+                0x40080bf4       0x2c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080bf4                _ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
  .text._ZN5esp323hal6detail17gpio_dispatch_isrEv
-                0x40082df8       0xa7 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082df8                _ZN5esp323hal6detail17gpio_dispatch_isrEv
- *fill*         0x40082e9f        0x1 
+                0x40080c20       0xa7 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080c20                _ZN5esp323hal6detail17gpio_dispatch_isrEv
+ *fill*         0x40080cc7        0x1 
+ .text._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14on_trigger_isrEv
+                0x40080cc8      0x117 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080cc8                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14on_trigger_isrEv
+ *fill*         0x40080ddf        0x1 
+ .text._ZN3app4scpi6detail8cmd_aborEPKc
+                0x40080de0       0x76 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080de0                _ZN3app4scpi6detail8cmd_aborEPKc
+ *fill*         0x40080e56        0x2 
+ .text._ZN3app4scpi6detail11cmd_acq_avgEPKc
+                0x40080e58       0x75 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080e58                _ZN3app4scpi6detail11cmd_acq_avgEPKc
+ *fill*         0x40080ecd        0x3 
+ .text._ZN3app4scpi6detail8cmd_initEPKc
+                0x40080ed0       0xa2 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080ed0                _ZN3app4scpi6detail8cmd_initEPKc
+ *fill*         0x40080f72        0x2 
+ .text._ZN3app4scpi6detail8cmd_trigEPKc
+                0x40080f74      0x124 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40080f74                _ZN3app4scpi6detail8cmd_trigEPKc
+ .text._ZN3app4scpi6detail12cmd_trig_delEPKc
+                0x40081098      0x107 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40081098                _ZN3app4scpi6detail12cmd_trig_delEPKc
+ *fill*         0x4008119f        0x1 
+ .text._ZN3app4scpi6detail12cmd_gate_widEPKc
+                0x400811a0      0x13f CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400811a0                _ZN3app4scpi6detail12cmd_gate_widEPKc
+ *fill*         0x400812df        0x1 
+ .text._ZN3app4scpi6detail9cmd_idn_qEPKc
+                0x400812e0       0xe2 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400812e0                _ZN3app4scpi6detail9cmd_idn_qEPKc
+ *fill*         0x400813c2        0x2 
+ .text._ZN3app4scpi6detail9cmd_opc_qEPKc
+                0x400813c4       0xf6 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400813c4                _ZN3app4scpi6detail9cmd_opc_qEPKc
+ *fill*         0x400814ba        0x2 
+ .text._ZN3app4scpi6detail14cmd_gate_wid_qEPKc
+                0x400814bc      0x125 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400814bc                _ZN3app4scpi6detail14cmd_gate_wid_qEPKc
+ *fill*         0x400815e1        0x3 
+ .text._ZN3app4scpi6detail13cmd_acq_avg_qEPKc
+                0x400815e4      0x121 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400815e4                _ZN3app4scpi6detail13cmd_acq_avg_qEPKc
+ *fill*         0x40081705        0x3 
+ .text._ZN3app4scpi6detail14cmd_acq_coun_qEPKc
+                0x40081708      0x121 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40081708                _ZN3app4scpi6detail14cmd_acq_coun_qEPKc
+ *fill*         0x40081829        0x3 
+ .text._ZN3app4scpi6detail14cmd_trig_del_qEPKc
+                0x4008182c      0x125 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x4008182c                _ZN3app4scpi6detail14cmd_trig_del_qEPKc
+ *fill*         0x40081951        0x3 
+ .text._ZN3app4scpi6detail14cmd_fetc_raw_qEPKc
+                0x40081954      0x215 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40081954                _ZN3app4scpi6detail14cmd_fetc_raw_qEPKc
+ *fill*         0x40081b69        0x3 
+ .text._ZN3app4scpi6detail10cmd_fetc_qEPKc
+                0x40081b6c      0x511 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40081b6c                _ZN3app4scpi6detail10cmd_fetc_qEPKc
+ *fill*         0x4008207d        0x3 
  .text.xtensa_level1_dispatch
-                0x40082ea0       0x5c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082ea0                xtensa_level1_dispatch
- *fill*         0x40082efc        0x0 
- .text.memcpy   0x40082efc       0x14 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082efc                memcpy
- .text.memset   0x40082f10       0x17 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082f10                memset
- *fill*         0x40082f27        0x1 
- .text.memmove  0x40082f28       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082f28                memmove
- .text.memcmp   0x40082f58       0x26 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x40082f58                memcmp
- *fill*         0x40082f7e        0x0 
-                0x40082f80                        . = ALIGN (0x4)
- *fill*         0x40082f7e        0x2 
-                0x40082f80                        _text_end = .
+                0x40082080       0x5c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082080                xtensa_level1_dispatch
+ .text._ZN5esp323hal10ScpiParser14execute_singleEPc
+                0x400820dc      0x43c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x448 (size before relaxing)
+                0x400820dc                _ZN5esp323hal10ScpiParser14execute_singleEPc
+ .text._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE4initILm10000000ELNS0_7SpiModeE0EEEvv
+                0x40082518      0x101 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40082518                _ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE4initILm10000000ELNS0_7SpiModeE0EEEvv
+ *fill*         0x40082619        0x3 
+ .text._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE4initILNS0_12PinInterruptE1ELNS0_7PinModeE2EEEvv
+                0x4008261c      0x1ab CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x4008261c                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE4initILNS0_12PinInterruptE1ELNS0_7PinModeE2EEEvv
+ *fill*         0x400827c7        0x1 
+ .text._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE10transfer32Em
+                0x400827c8       0x8c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400827c8                _ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE10transfer32Em
+ .text._ZN3app4scpi6detail7cmd_rstEPKc
+                0x40082854      0x17d CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x181 (size before relaxing)
+                0x40082854                _ZN3app4scpi6detail7cmd_rstEPKc
+ *fill*         0x400829d1        0x3 
+ .text._ZN3app4scpi6detail14cmd_meas_ch2_qEPKc
+                0x400829d4      0x3a9 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x3ad (size before relaxing)
+                0x400829d4                _ZN3app4scpi6detail14cmd_meas_ch2_qEPKc
+ *fill*         0x40082d7d        0x3 
+ .text._ZN3app4scpi6detail14cmd_meas_ch1_qEPKc
+                0x40082d80      0x3a9 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x3ad (size before relaxing)
+                0x40082d80                _ZN3app4scpi6detail14cmd_meas_ch1_qEPKc
+ *fill*         0x40083129        0x3 
+ .text._ZN3app4scpi6detail17cmd_sens_ch1_rangEPKc
+                0x4008312c      0x140 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x4008312c                _ZN3app4scpi6detail17cmd_sens_ch1_rangEPKc
+ .text._ZN3app4scpi6detail17cmd_sens_ch2_rangEPKc
+                0x4008326c      0x140 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x4008326c                _ZN3app4scpi6detail17cmd_sens_ch2_rangEPKc
+ .text._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE12on_timer_isrEv
+                0x400833ac      0x2c3 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x2cf (size before relaxing)
+                0x400833ac                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE12on_timer_isrEv
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x0 
+ *fill*         0x4008366f        0x1 
+ .text.memcpy   0x40083670       0x14 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40083670                memcpy
+ .text.memset   0x40083684       0x17 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x40083684                memset
+ *fill*         0x4008369b        0x1 
+ .text.memmove  0x4008369c       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x4008369c                memmove
+ .text.memcmp   0x400836cc       0x26 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400836cc                memcmp
+ *fill*         0x400836f2        0x2 
+ .text._ZN5esp323hal10ScpiParser12match_headerEPKcS3_
+                0x400836f4      0x225 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x400836f4                _ZN5esp323hal10ScpiParser12match_headerEPKcS3_
+ *fill*         0x40083919        0x0 
+ *fill*         0x40083919        0x0 
+ *fill*         0x40083919        0x0 
+ *fill*         0x40083919        0x0 
+ *fill*         0x40083919        0x0 
+ *fill*         0x40083919        0x0 
+                0x4008391c                        . = ALIGN (0x4)
+ *fill*         0x40083919        0x3 
+                0x4008391c                        _text_end = .
 
-.rodata         0x3ffc0000      0x4d8
+.rodata         0x3ffc0000      0x374
                 0x3ffc0000                        _rodata_start = .
  *(.rodata .rodata.*)
+ .rodata._ZN3app4scpi6detail8cmd_aborEPKc.str1.4
+                0x3ffc0000      0x1b3 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x27 (size before relaxing)
+ *fill*         0x3ffc01b3        0x1 
+ .rodata        0x3ffc01b4        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail11cmd_acq_avgEPKc.str1.4
+                0x3ffc01bc       0x12 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail12cmd_trig_delEPKc.str1.4
+                0x3ffc01bc       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail9cmd_idn_qEPKc.str1.4
+                0x3ffc01bc       0x2a CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail9cmd_opc_qEPKc.str1.4
+                0x3ffc01bc        0x6 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail10cmd_fetc_qEPKc
+                0x3ffc01bc       0x60 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN5esp323hal10ScpiParser14execute_singleEPc.str1.4
+                0x3ffc021c       0x45 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail14cmd_meas_ch2_qEPKc.str1.4
+                0x3ffc021c       0x18 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail14cmd_meas_ch2_qEPKc
+                0x3ffc021c       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail14cmd_meas_ch1_qEPKc
+                0x3ffc024c       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
  .rodata.str1.4
-                0x3ffc0000      0x4d6 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x3ffc04d8                        . = ALIGN (0x4)
- *fill*         0x3ffc04d6        0x2 
-                0x3ffc04d8                        _rodata_end = .
+                0x3ffc027c       0xd7 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail17cmd_sens_ch1_rangEPKc
+                0x3ffc027c       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail17cmd_sens_ch2_rangEPKc
+                0x3ffc02ac       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .rodata._ZN3app4scpi6detail13kCommandTableE
+                0x3ffc02dc       0x98 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc02dc                _ZN3app4scpi6detail13kCommandTableE
+                0x3ffc0374                        . = ALIGN (0x4)
+                0x3ffc0374                        _rodata_end = .
 
-.data           0x3ffc04d8        0x0
-                0x3ffc04d8                        _data_start = .
+.data           0x3ffc0374       0x6c
+                0x3ffc0374                        _data_start = .
  *(.data .data.*)
- .data          0x3ffc04d8        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x3ffc04d8                        . = ALIGN (0x4)
-                0x3ffc04d8                        _data_end = .
+ .data          0x3ffc0374        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .data._ZN3app4scpi6detail10g_instanceE
+                0x3ffc0374       0x58 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc0374                _ZN3app4scpi6detail10g_instanceE
+ .data._ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh17ELm1EE8vref_mv_E
+                0x3ffc03cc        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03cc                _ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh17ELm1EE8vref_mv_E
+ .data._ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EE8vref_mv_E
+                0x3ffc03d0        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03d0                _ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EE8vref_mv_E
+ .data._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE13target_shots_E
+                0x3ffc03d4        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03d4                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE13target_shots_E
+ .data._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14gate_width_ns_E
+                0x3ffc03d8        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03d8                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14gate_width_ns_E
+ .data._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9delay_ns_E
+                0x3ffc03dc        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03dc                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9delay_ns_E
+                0x3ffc03e0                        . = ALIGN (0x4)
+                0x3ffc03e0                        _data_end = .
 
-.bss            0x3ffc04d8      0x140
-                0x3ffc04d8                        _bss_start = .
+.bss            0x3ffc03e0      0x148
+                0x3ffc03e0                        _bss_start = .
  *(.bss .bss.*)
- .bss           0x3ffc04d8       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .bss           0x3ffc03e0        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+ .bss._ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh17ELm1EE14current_range_E
+                0x3ffc03e0        0x1 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03e0                _ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh17ELm1EE14current_range_E
+ .bss._ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EE14current_range_E
+                0x3ffc03e1        0x1 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03e1                _ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EE14current_range_E
+ .bss._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE10last_adc2_E
+                0x3ffc03e2        0x2 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03e2                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE10last_adc2_E
+ .bss._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE10last_adc1_E
+                0x3ffc03e4        0x2 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03e4                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE10last_adc1_E
+ *fill*         0x3ffc03e6        0x2 
+ .bss._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9sum_adc2_E
+                0x3ffc03e8        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03e8                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9sum_adc2_E
+ .bss._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9sum_adc1_E
+                0x3ffc03ec        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03ec                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9sum_adc1_E
+ .bss._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE15shots_captured_E
+                0x3ffc03f0        0x4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03f0                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE15shots_captured_E
+ .bss._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE6armed_E
+                0x3ffc03f4        0x1 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03f4                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE6armed_E
+ .bss._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE6phase_E
+                0x3ffc03f5        0x1 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03f5                _ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE6phase_E
+ *fill*         0x3ffc03f6        0x2 
  .bss._ZN5esp323hal6detail15timer_isr_tableE
-                0x3ffc04e8       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x3ffc04e8                _ZN5esp323hal6detail15timer_isr_tableE
+                0x3ffc03f8       0x10 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc03f8                _ZN5esp323hal6detail15timer_isr_tableE
  .bss._ZN5esp323hal6detail13pin_isr_tableE
-                0x3ffc04f8       0xa0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x3ffc04f8                _ZN5esp323hal6detail13pin_isr_tableE
+                0x3ffc0408       0xa0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc0408                _ZN5esp323hal6detail13pin_isr_tableE
  .bss._ZN5esp323hal6detail13cpu_isr_tableE
-                0x3ffc0598       0x80 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                0x3ffc0598                _ZN5esp323hal6detail13cpu_isr_tableE
+                0x3ffc04a8       0x80 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                0x3ffc04a8                _ZN5esp323hal6detail13cpu_isr_tableE
  *(COMMON)
-                0x3ffc0618                        . = ALIGN (0x4)
-                0x3ffc0618                        _bss_end = .
+                0x3ffc0528                        . = ALIGN (0x4)
+                0x3ffc0528                        _bss_end = .
 OUTPUT(esp32_baremetal.elf elf32-xtensa-le)
 
 .comment        0x00000000       0x2f
@@ -135,49 +445,248 @@ OUTPUT(esp32_baremetal.elf elf32-xtensa-le)
 .xt.lit         0x00000000        0x8
  .xt.lit        0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
 
-.xt.lit._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
-                0x00000000        0x0
- .xt.lit._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
-                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                  0x8 (size before relaxing)
-
 .xt.lit._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
-                0x00000000        0x0
+                0x00000000        0x8
  .xt.lit._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
-                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                  0x8 (size before relaxing)
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
 
 .xt.lit._ZN5esp323hal6detail17gpio_dispatch_isrEv
                 0x00000000        0x8
  .xt.lit._ZN5esp323hal6detail17gpio_dispatch_isrEv
                 0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
 
-.xt.lit.xtensa_level1_dispatch
+.xt.lit._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14on_trigger_isrEv
+                0x00000000        0x8
+ .xt.lit._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14on_trigger_isrEv
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail8cmd_aborEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail8cmd_aborEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail11cmd_acq_avgEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail11cmd_acq_avgEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail8cmd_initEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail8cmd_initEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail8cmd_trigEPKc
                 0x00000000        0x0
- .xt.lit.xtensa_level1_dispatch
+ .xt.lit._ZN3app4scpi6detail8cmd_trigEPKc
                 0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
                                   0x8 (size before relaxing)
 
-.xt.prop        0x00000000     0x24a8
- .xt.prop       0x00000000     0x24a8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                               0x24e4 (size before relaxing)
+.xt.lit._ZN3app4scpi6detail12cmd_trig_delEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail12cmd_trig_delEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
 
-.xt.prop._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
-                0x00000000       0x48
- .xt.prop._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh0EEEvv
-                0x00000000       0x48 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                 0x54 (size before relaxing)
+.xt.lit._ZN3app4scpi6detail12cmd_gate_widEPKc
+                0x00000000        0x0
+ .xt.lit._ZN3app4scpi6detail12cmd_gate_widEPKc
+                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0x8 (size before relaxing)
+
+.xt.lit._ZN3app4scpi6detail9cmd_idn_qEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail9cmd_idn_qEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail9cmd_opc_qEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail9cmd_opc_qEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail14cmd_gate_wid_qEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail14cmd_gate_wid_qEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail13cmd_acq_avg_qEPKc
+                0x00000000        0x0
+ .xt.lit._ZN3app4scpi6detail13cmd_acq_avg_qEPKc
+                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0x8 (size before relaxing)
+
+.xt.lit._ZN3app4scpi6detail14cmd_acq_coun_qEPKc
+                0x00000000        0x0
+ .xt.lit._ZN3app4scpi6detail14cmd_acq_coun_qEPKc
+                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0x8 (size before relaxing)
+
+.xt.lit._ZN3app4scpi6detail14cmd_trig_del_qEPKc
+                0x00000000        0x0
+ .xt.lit._ZN3app4scpi6detail14cmd_trig_del_qEPKc
+                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0x8 (size before relaxing)
+
+.xt.lit._ZN3app4scpi6detail14cmd_fetc_raw_qEPKc
+                0x00000000        0x0
+ .xt.lit._ZN3app4scpi6detail14cmd_fetc_raw_qEPKc
+                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0x8 (size before relaxing)
+
+.xt.lit._ZN3app4scpi6detail10cmd_fetc_qEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail10cmd_fetc_qEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit.xtensa_level1_dispatch
+                0x00000000        0x8
+ .xt.lit.xtensa_level1_dispatch
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN5esp323hal10ScpiParser14execute_singleEPc
+                0x00000000        0x8
+ .xt.lit._ZN5esp323hal10ScpiParser14execute_singleEPc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE4initILm10000000ELNS0_7SpiModeE0EEEvv
+                0x00000000        0x8
+ .xt.lit._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE4initILm10000000ELNS0_7SpiModeE0EEEvv
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE4initILNS0_12PinInterruptE1ELNS0_7PinModeE2EEEvv
+                0x00000000        0x8
+ .xt.lit._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE4initILNS0_12PinInterruptE1ELNS0_7PinModeE2EEEvv
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE10transfer32Em
+                0x00000000        0x8
+ .xt.lit._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE10transfer32Em
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail7cmd_rstEPKc
+                0x00000000        0x0
+ .xt.lit._ZN3app4scpi6detail7cmd_rstEPKc
+                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0x8 (size before relaxing)
+
+.xt.lit._ZN3app4scpi6detail14cmd_meas_ch2_qEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail14cmd_meas_ch2_qEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail14cmd_meas_ch1_qEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail14cmd_meas_ch1_qEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail17cmd_sens_ch1_rangEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail17cmd_sens_ch1_rangEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN3app4scpi6detail17cmd_sens_ch2_rangEPKc
+                0x00000000        0x8
+ .xt.lit._ZN3app4scpi6detail17cmd_sens_ch2_rangEPKc
+                0x00000000        0x8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.lit._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE12on_timer_isrEv
+                0x00000000        0x0
+ .xt.lit._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE12on_timer_isrEv
+                0x00000000        0x0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                  0x8 (size before relaxing)
+
+.xt.prop        0x00000000      0x4ec
+ .xt.prop       0x00000000      0x4ec CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
 
 .xt.prop._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
-                0x00000000       0x48
+                0x00000000       0x54
  .xt.prop._ZN5esp323hal6detail18timer_dispatch_isrILh0ELh1EEEvv
-                0x00000000       0x48 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                 0x54 (size before relaxing)
+                0x00000000       0x54 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
 
 .xt.prop._ZN5esp323hal6detail17gpio_dispatch_isrEv
                 0x00000000       0x78
  .xt.prop._ZN5esp323hal6detail17gpio_dispatch_isrEv
                 0x00000000       0x78 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14on_trigger_isrEv
+                0x00000000       0x54
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14on_trigger_isrEv
+                0x00000000       0x54 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail8cmd_aborEPKc
+                0x00000000       0x60
+ .xt.prop._ZN3app4scpi6detail8cmd_aborEPKc
+                0x00000000       0x60 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail11cmd_acq_avgEPKc
+                0x00000000       0x6c
+ .xt.prop._ZN3app4scpi6detail11cmd_acq_avgEPKc
+                0x00000000       0x6c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail8cmd_initEPKc
+                0x00000000       0x60
+ .xt.prop._ZN3app4scpi6detail8cmd_initEPKc
+                0x00000000       0x60 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail8cmd_trigEPKc
+                0x00000000       0x6c
+ .xt.prop._ZN3app4scpi6detail8cmd_trigEPKc
+                0x00000000       0x6c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0x78 (size before relaxing)
+
+.xt.prop._ZN3app4scpi6detail12cmd_trig_delEPKc
+                0x00000000      0x114
+ .xt.prop._ZN3app4scpi6detail12cmd_trig_delEPKc
+                0x00000000      0x114 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail12cmd_gate_widEPKc
+                0x00000000      0x150
+ .xt.prop._ZN3app4scpi6detail12cmd_gate_widEPKc
+                0x00000000      0x150 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x15c (size before relaxing)
+
+.xt.prop._ZN3app4scpi6detail9cmd_idn_qEPKc
+                0x00000000      0x120
+ .xt.prop._ZN3app4scpi6detail9cmd_idn_qEPKc
+                0x00000000      0x120 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail9cmd_opc_qEPKc
+                0x00000000      0x120
+ .xt.prop._ZN3app4scpi6detail9cmd_opc_qEPKc
+                0x00000000      0x120 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail14cmd_gate_wid_qEPKc
+                0x00000000      0x108
+ .xt.prop._ZN3app4scpi6detail14cmd_gate_wid_qEPKc
+                0x00000000      0x108 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail13cmd_acq_avg_qEPKc
+                0x00000000       0xfc
+ .xt.prop._ZN3app4scpi6detail13cmd_acq_avg_qEPKc
+                0x00000000       0xfc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x108 (size before relaxing)
+
+.xt.prop._ZN3app4scpi6detail14cmd_acq_coun_qEPKc
+                0x00000000       0xfc
+ .xt.prop._ZN3app4scpi6detail14cmd_acq_coun_qEPKc
+                0x00000000       0xfc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x108 (size before relaxing)
+
+.xt.prop._ZN3app4scpi6detail14cmd_trig_del_qEPKc
+                0x00000000       0xfc
+ .xt.prop._ZN3app4scpi6detail14cmd_trig_del_qEPKc
+                0x00000000       0xfc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x108 (size before relaxing)
+
+.xt.prop._ZN3app4scpi6detail14cmd_fetc_raw_qEPKc
+                0x00000000      0x1e0
+ .xt.prop._ZN3app4scpi6detail14cmd_fetc_raw_qEPKc
+                0x00000000      0x1e0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x1ec (size before relaxing)
+
+.xt.prop._ZN3app4scpi6detail10cmd_fetc_qEPKc
+                0x00000000      0x480
+ .xt.prop._ZN3app4scpi6detail10cmd_fetc_qEPKc
+                0x00000000      0x480 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x48c (size before relaxing)
 
 .xt.prop.memcpy
                 0x00000000       0x30
@@ -204,10 +713,127 @@ OUTPUT(esp32_baremetal.elf elf32-xtensa-le)
                                  0x78 (size before relaxing)
 
 .xt.prop.xtensa_level1_dispatch
-                0x00000000       0x48
+                0x00000000       0x54
  .xt.prop.xtensa_level1_dispatch
-                0x00000000       0x48 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
-                                 0x54 (size before relaxing)
+                0x00000000       0x54 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal10ScpiParser12match_headerEPKcS3_
+                0x00000000      0x27c
+ .xt.prop._ZN5esp323hal10ScpiParser12match_headerEPKcS3_
+                0x00000000      0x27c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                0x288 (size before relaxing)
+
+.xt.prop._ZN5esp323hal10ScpiParser14execute_singleEPc
+                0x00000000      0x4ec
+ .xt.prop._ZN5esp323hal10ScpiParser14execute_singleEPc
+                0x00000000      0x4ec CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE4initILm10000000ELNS0_7SpiModeE0EEEvv
+                0x00000000       0x30
+ .xt.prop._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE4initILm10000000ELNS0_7SpiModeE0EEEvv
+                0x00000000       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE4initILNS0_12PinInterruptE1ELNS0_7PinModeE2EEEvv
+                0x00000000       0x30
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE4initILNS0_12PinInterruptE1ELNS0_7PinModeE2EEEvv
+                0x00000000       0x30 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE10transfer32Em
+                0x00000000       0x54
+ .xt.prop._ZN5esp323hal9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EE10transfer32Em
+                0x00000000       0x54 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail7cmd_rstEPKc
+                0x00000000       0xc0
+ .xt.prop._ZN3app4scpi6detail7cmd_rstEPKc
+                0x00000000       0xc0 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0xcc (size before relaxing)
+
+.xt.prop._ZN3app4scpi6detail14cmd_meas_ch2_qEPKc
+                0x00000000      0x30c
+ .xt.prop._ZN3app4scpi6detail14cmd_meas_ch2_qEPKc
+                0x00000000      0x30c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail14cmd_meas_ch1_qEPKc
+                0x00000000      0x30c
+ .xt.prop._ZN3app4scpi6detail14cmd_meas_ch1_qEPKc
+                0x00000000      0x30c CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail17cmd_sens_ch1_rangEPKc
+                0x00000000      0x1a4
+ .xt.prop._ZN3app4scpi6detail17cmd_sens_ch1_rangEPKc
+                0x00000000      0x1a4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail17cmd_sens_ch2_rangEPKc
+                0x00000000      0x1a4
+ .xt.prop._ZN3app4scpi6detail17cmd_sens_ch2_rangEPKc
+                0x00000000      0x1a4 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE12on_timer_isrEv
+                0x00000000       0xa8
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE12on_timer_isrEv
+                0x00000000       0xa8 CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+                                 0xb4 (size before relaxing)
+
+.xt.prop._ZN3app4scpi6detail10g_instanceE
+                0x00000000        0xc
+ .xt.prop._ZN3app4scpi6detail10g_instanceE
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN3app4scpi6detail13kCommandTableE
+                0x00000000        0xc
+ .xt.prop._ZN3app4scpi6detail13kCommandTableE
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh17ELm1EE8vref_mv_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh17ELm1EE8vref_mv_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EE8vref_mv_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EE8vref_mv_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE10last_adc2_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE10last_adc2_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE10last_adc1_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE10last_adc1_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9sum_adc2_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9sum_adc2_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9sum_adc1_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9sum_adc1_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE15shots_captured_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE15shots_captured_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE13target_shots_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE13target_shots_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14gate_width_ns_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE14gate_width_ns_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
+
+.xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9delay_ns_E
+                0x00000000        0xc
+ .xt.prop._ZN5esp323hal16BoxcarControllerILh4ELh2ENS0_5TimerILh0ELh1EEENS0_7Ads868xINS0_9SpiMasterILNS0_6SpiBusE3ELh18ELh23ELh19ELh5ELh0EEELh5ELm1EEENS4_IS7_Lh17ELm1EEELm50EE9delay_ns_E
+                0x00000000        0xc CMakeFiles/esp32_baremetal.elf.dir/src/main.cpp.obj
 
 .xt.prop._ZN5esp323hal6detail15timer_isr_tableE
                 0x00000000        0xc

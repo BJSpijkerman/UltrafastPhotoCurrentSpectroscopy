@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
 # Import the updated LockIn class from your module
-from lockin_module import LockIn
+from LabControl.Devices.LockIn import LockIn
 
 
 class LockInGUI:
